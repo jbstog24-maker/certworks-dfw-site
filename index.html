@@ -303,6 +303,13 @@
   #mainView .explore-hub{order:4}
   #mainView #pilotStrip{order:5}
   .biz-hero{padding-bottom:8px}
+  .biz-hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start;margin-bottom:24px}
+  .biz-hero-top .sec-head{margin-bottom:0;max-width:none}
+  .hero-top-photo img{aspect-ratio:3/2.05}
+  @media (max-width:900px){
+    .biz-hero-top{grid-template-columns:1fr;gap:18px}
+    .hero-top-photo img{aspect-ratio:16/10}
+  }
   .biz-quote .form-card{border-color:var(--accent)}
   .cert-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .cert-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
@@ -353,14 +360,20 @@
 
 <main id="mainView">
   <figure class="site-banner">
-    <img src="assets/certworks-brand-banner.jpg" alt="CertWorks DFW brand banner: hands-on certification bootcamps, intensive exam prep with hands-on labs in the Dallas-Fort Worth metroplex" loading="eager">
+    <img src="assets/certworks-brand-banner.jpg" alt="CertWorks DFW brand banner: hands-on certification bootcamps, intensive exam prep with hands-on labs in the Dallas-Fort Worth metroplex" width="2032" height="1136" loading="eager" fetchpriority="high">
   </figure>
 
   <!-- CORPORATE LEAD, OUR MAIN SERVICE: this is what LinkedIn and ad traffic lands on -->
   <section class="biz-hero" style="padding-bottom:0"><div class="wrap">
+    <div class="biz-hero-top">
     <div class="sec-head" style="max-width:820px"><span class="pill">● For employers · On-site employee training · Dallas–Fort Worth</span>
     <h1 style="font-size:clamp(36px,5.5vw,56px);font-weight:900;letter-spacing:-.02em;margin:16px 0 12px">Certification training for your employees, <span style="color:var(--accent)">at your workplace.</span></h1>
     <p style="font-size:18px">This is the program our ads are about: employer-based training for your team. We bring private, on-site certification training to your company anywhere in Dallas–Fort Worth: a certified instructor comes to your location and trains <strong>your employees only</strong>, in a closed class built around your team, your schedule, and the certification you choose. No venue to rent, no sending staff across town one seat at a time, and no mixing your team in with the general public.</p><p style="font-size:18px">Pricing is <strong>per employee</strong>, quoted from your headcount and the certification you pick, with invoicing available for businesses. Tell us what your team needs below and we will confirm whether we can staff it, then send a custom quote.</p></div>
+    <figure class="photo hero-top-photo">
+      <img src="assets/instructor-help.jpg" alt="A certified instructor leaning in to help an employee one-on-one at her laptop during an on-site training class" width="1500" height="979" loading="eager" fetchpriority="high">
+      <figcaption><strong>On-site, with your team:</strong> a certified instructor teaches at your workplace and helps your employees one-on-one during the hands-on labs, not from a screen in another city.</figcaption>
+    </figure>
+    </div>
     <div class="grid3">
       <div class="card"><span class="tag hot">At your site</span><h3>We come to you</h3><p>Your instructor teaches at your office or facility anywhere in the DFW metroplex. Your team trains where they work, on your schedule, weekdays or weekends, and because the class runs at your site, there is no classroom rent built into your price.</p></div>
       <div class="card"><span class="tag hot">Your employees only</span><h3>A closed class for your company</h3><p>Employer-sponsored training for your own staff, and nobody else. No outside students, so the pace, examples, and lab time focus on the tools and situations your team actually deals with at work.</p></div>
@@ -1438,6 +1451,34 @@
   <p class="src">Open questions, stated plainly: no DFW-specific posting count naming Cloud Practitioner was found, its demand case rests on platform share, employer mix, and candidate interest rather than a direct count. The exact venue, and the named instructor, are confirmed only after the Jan 9 presale close.</p>
 </div></footer>
 
+<script>
+/* Image safety net: if an image fails to load (stale cache, interrupted
+   deploy, dropped connection), retry it once with a fresh request. If it
+   still fails, hide its figure so the page never shows a broken-image box. */
+(function(){
+  function heal(img){
+    if(img.complete && img.naturalWidth>0) return;
+    if(!img.dataset.healTried){
+      img.dataset.healTried='1';
+      var src=img.getAttribute('src');
+      if(src){ img.src=src+(src.indexOf('?')===-1?'?':'&')+'retry=1'; return; }
+    }
+    var fig=img.closest('figure');
+    if(fig){ fig.style.display='none'; } else { img.style.display='none'; }
+  }
+  function watch(img){
+    if(img.complete){ heal(img); return; }
+    img.addEventListener('error',function(){ heal(img); });
+    img.addEventListener('load',function(){
+      if(img.dataset.healTried && img.naturalWidth===0) heal(img);
+    });
+  }
+  document.querySelectorAll('img').forEach(watch);
+  window.addEventListener('load',function(){
+    document.querySelectorAll('img').forEach(heal);
+  });
+})();
+</script>
 <script>
 (function(){
   var EARLY=899, seats=1;
