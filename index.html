@@ -26,15 +26,49 @@
   button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
   .mono{font-family:"IBM Plex Mono",monospace}
   .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-  /* top bar */
-  .bar{position:sticky;top:0;z-index:20;background:var(--dark);color:#f4f2ec;border-bottom:3px solid var(--gold)}
-  .bar-in{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
-  .brand{font-family:"Archivo";font-weight:900;letter-spacing:.02em;font-size:15px;text-transform:uppercase}
-  .brand span{color:var(--gold)}
-  .bar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-  .bar nav a{color:#e8e5dc;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px}
-  .bar nav a:hover{background:#2b3038}
-  .bar .cta{background:var(--gold);color:#171a1e !important}
+  /* top bar: slim nav, grouped dropdowns, hamburger menu on small screens */
+  .bar{position:sticky;top:0;z-index:30;background:var(--dark);color:#f4f2ec;border-bottom:3px solid var(--gold)}
+  .bar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:900;letter-spacing:.02em;font-size:15px;text-transform:uppercase;color:#f4f2ec;text-decoration:none;white-space:nowrap;padding:4px 0}
+  .brand .dfw{color:var(--gold)}
+  .brand-mark{flex:0 0 auto;width:38px;height:38px;background:#ffffff;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:5px}
+  .brand-mark svg{display:block;width:100%;height:100%}
+  .brand-text{display:inline-flex;align-items:baseline;gap:6px}
+  .site-nav{margin-left:auto}
+  .nav-list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+  .nav-list>li{position:relative}
+  .site-nav a,.nav-sub-btn{color:#e8e5dc;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-family:inherit;cursor:pointer}
+  .site-nav a:hover,.nav-sub-btn:hover{background:#2b3038}
+  .site-nav a:focus-visible,.nav-sub-btn:focus-visible,.nav-toggle:focus-visible,.brand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .site-nav a.active,.nav-sub-btn.active{color:var(--gold)}
+  .site-nav a.cta{background:var(--gold);color:#171a1e;margin-left:8px}
+  .site-nav a.cta:hover{background:var(--gold);filter:brightness(1.08)}
+  .chev{font-size:10px;line-height:1;transition:transform .15s ease}
+  .has-sub.open .chev{transform:rotate(180deg)}
+  .sub{position:absolute;top:calc(100% + 4px);left:0;min-width:248px;background:#22262c;border:1px solid #3a404a;border-radius:12px;padding:6px;display:none;flex-direction:column;box-shadow:0 16px 32px rgba(0,0,0,.35)}
+  .sub a{display:flex;padding:10px 12px}
+  .has-sub.open .sub{display:flex}
+  @media (hover:hover) and (min-width:901px){
+    .has-sub:hover .sub,.has-sub:focus-within .sub{display:flex}
+    .has-sub:hover .chev,.has-sub:focus-within .chev{transform:rotate(180deg)}
+  }
+  .nav-toggle{display:none;margin-left:auto;background:none;border:1px solid #3a404a;border-radius:10px;color:#f4f2ec;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;cursor:pointer;align-items:center;gap:10px}
+  .nav-toggle-bars{display:inline-flex;flex-direction:column;gap:4px}
+  .nav-toggle-bars span{display:block;width:20px;height:2px;background:#f4f2ec;border-radius:2px;transition:transform .15s ease,opacity .15s ease}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media (max-width:900px){
+    .nav-toggle{display:inline-flex}
+    .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);border-bottom:3px solid var(--gold);padding:8px 20px 16px;margin-left:0;max-height:calc(100dvh - 64px);overflow-y:auto;box-shadow:0 18px 30px rgba(0,0,0,.3)}
+    .site-nav.open{display:block}
+    .nav-list{flex-direction:column;align-items:stretch;gap:2px}
+    .nav-list>li{position:static}
+    .site-nav a,.nav-sub-btn{width:100%;justify-content:space-between;padding:12px;font-size:15px}
+    .sub{position:static;min-width:0;box-shadow:none;border:0;background:#1d2127;border-radius:10px;padding:4px;margin:0 0 4px}
+    .sub a{padding:11px 14px}
+    .site-nav a.cta{margin:10px 0 0;justify-content:center}
+  }
   /* hero */
   .hero{padding:44px 0 36px}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
@@ -137,9 +171,6 @@
   .cert-meta li b{color:var(--ink)}
   #homeMore{display:flex;flex-direction:column}
   #homeMore #next{order:2}
-  .site-banner{margin:0 auto;max-width:1160px;padding:18px 20px 0}
-  .site-banner img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:center 38%;border-radius:16px;border:1px solid var(--line)}
-  @media (max-width:560px){ .site-banner img{max-height:none} }
   .course-link{display:block;margin-top:auto;width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:10px;font:inherit;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer;text-align:center;text-decoration:none}
   .course-link:hover{background:var(--ink);color:var(--bg)}
   .cert-page-head{max-width:760px;margin-bottom:22px}
@@ -258,7 +289,6 @@
     .hero-photo img{aspect-ratio:4/3}
     .wide-photo img,.band-photo img{aspect-ratio:16/10}
     .day{grid-template-columns:1fr;gap:6px}
-    .bar nav a{padding:10px 8px;font-size:13px}
     .compare thead{display:none}
     .compare td{display:block;border-bottom:0;padding:6px 15px}
     .compare tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -266,13 +296,19 @@
   }
   /* Homepage: employer training leads, pilot is secondary */
   #mainView{display:flex;flex-direction:column}
-  #mainView .site-banner{order:0}
   #mainView .biz-hero{order:1}
   #mainView .biz-quote{order:2}
   #mainView .biz-certs{order:3}
   #mainView .explore-hub{order:4}
   #mainView #pilotStrip{order:5}
   .biz-hero{padding-bottom:8px}
+  .biz-hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start;margin-bottom:24px}
+  .biz-hero-top .sec-head{margin-bottom:0;max-width:none}
+  .hero-top-photo img{aspect-ratio:3/2.05}
+  @media (max-width:900px){
+    .biz-hero-top{grid-template-columns:1fr;gap:18px}
+    .hero-top-photo img{aspect-ratio:16/10}
+  }
   .biz-quote .form-card{border-color:var(--accent)}
   .cert-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .cert-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
@@ -289,32 +325,50 @@
 
 <header class="bar">
   <div class="wrap bar-in">
-    <div class="brand">CertWorks <span>DFW</span></div>
-    <nav aria-label="Page">
-      <a href="#business">For Business</a>
-      <a href="#home-quote">Request a Quote</a>
-      <a href="#next">Certifications</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-      <a href="#careers">Jobs &amp; pay</a>
-      <a href="#teach">Teach With Us</a>
-      <a href="#pilot" style="opacity:.75">For Individuals: AWS Pilot</a>
-      <a class="cta" href="#home-quote">Get a business quote</a>
+    <a class="brand" href="#home" aria-label="CertWorks DFW home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false"><path d="M24 3.5 40 9.2v12.1c0 10.2-6.8 17.8-16 22.2C14.8 39.1 8 31.5 8 21.3V9.2L24 3.5Z" fill="#ffffff" stroke="#1e2a78" stroke-width="3.6" stroke-linejoin="round"/><path d="M15.2 24.2 21.8 30.8 33.4 17.6" fill="none" stroke="#e88b1a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-text">CertWorks <span class="dfw">DFW</span></span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Site">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#business">For Business</a></li>
+        <li class="has-sub">
+          <button class="nav-sub-btn" type="button" aria-expanded="false" aria-haspopup="true">Training <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="sub">
+            <a href="#next">Certifications</a>
+            <a href="#pilot">For Individuals: AWS Pilot Class</a>
+            <a href="#pricing">Pricing &amp; Payment</a>
+            <a href="#promotions">Promotions</a>
+          </div>
+        </li>
+        <li class="has-sub">
+          <button class="nav-sub-btn" type="button" aria-expanded="false" aria-haspopup="true">About <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="sub">
+            <a href="#careers">Jobs &amp; Pay</a>
+            <a href="#teach">Teach With Us</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </li>
+        <li><a class="cta" href="#home-quote">Get a business quote</a></li>
+      </ul>
     </nav>
   </div>
 </header>
 
 <main id="mainView">
-  <figure class="site-banner">
-    <img src="assets/certworks-brand-banner.jpg" alt="CertWorks DFW brand banner: hands-on certification bootcamps, intensive exam prep with hands-on labs in the Dallas-Fort Worth metroplex" loading="eager">
-  </figure>
-
   <!-- CORPORATE LEAD, OUR MAIN SERVICE: this is what LinkedIn and ad traffic lands on -->
   <section class="biz-hero" style="padding-bottom:0"><div class="wrap">
+    <div class="biz-hero-top">
     <div class="sec-head" style="max-width:820px"><span class="pill">● For employers · On-site employee training · Dallas–Fort Worth</span>
     <h1 style="font-size:clamp(36px,5.5vw,56px);font-weight:900;letter-spacing:-.02em;margin:16px 0 12px">Certification training for your employees, <span style="color:var(--accent)">at your workplace.</span></h1>
-    <p style="font-size:18px">This is the program our ads are about: employer-based training for your team. We bring private, on-site certification training to your company anywhere in Dallas–Fort Worth: a certified instructor comes to your location and trains <strong>your employees only</strong>, in a closed class built around your team, your schedule, and the certification you choose. No venue to rent, no sending staff across town one seat at a time, and no mixing your team in with the general public. Pricing is <strong>per employee</strong>, quoted from your headcount and the certification you pick, with invoicing available for businesses. Tell us what your team needs below and we will confirm whether we can staff it, then send a custom quote.</p></div>
+    <p style="font-size:18px">This is the program our ads are about: employer-based training for your team. We bring private, on-site certification training to your company anywhere in Dallas–Fort Worth: a certified instructor comes to your location and trains <strong>your employees only</strong>, in a closed class built around your team, your schedule, and the certification you choose. No venue to rent, no sending staff across town one seat at a time, and no mixing your team in with the general public.</p><p style="font-size:18px">Pricing is <strong>per employee</strong>, quoted from your headcount and the certification you pick, with invoicing available for businesses. Tell us what your team needs below and we will confirm whether we can staff it, then send a custom quote.</p></div>
+    <figure class="photo hero-top-photo">
+      <img src="assets/instructor-help.jpg" alt="A certified instructor leaning in to help an employee one-on-one at her laptop during an on-site training class" width="1500" height="979" loading="eager" fetchpriority="high">
+      <figcaption><strong>On-site, with your team:</strong> a certified instructor teaches at your workplace and helps your employees one-on-one during the hands-on labs, not from a screen in another city.</figcaption>
+    </figure>
+    </div>
     <div class="grid3">
       <div class="card"><span class="tag hot">At your site</span><h3>We come to you</h3><p>Your instructor teaches at your office or facility anywhere in the DFW metroplex. Your team trains where they work, on your schedule, weekdays or weekends, and because the class runs at your site, there is no classroom rent built into your price.</p></div>
       <div class="card"><span class="tag hot">Your employees only</span><h3>A closed class for your company</h3><p>Employer-sponsored training for your own staff, and nobody else. No outside students, so the pace, examples, and lab time focus on the tools and situations your team actually deals with at work.</p></div>
@@ -376,7 +430,7 @@
         <div class="field full"><label for="hNotes">Anything we should know? (optional)</label><textarea id="hNotes" rows="3" placeholder="Preferred dates, your site location in DFW, your team's experience level, or the exact headcount if you know it"></textarea></div>
       </div>
       <button class="btn" type="submit" style="margin-top:18px">Send my certification request</button>
-      <p class="fine" id="homeBizStatus">Submitting opens your email app with the request addressed to certworksdfw@gmail.com. We reply by email with either a custom per-employee quote or an honest note that we cannot offer that certification yet. When you book, 50% reserves your date and the balance is due 7 days before class.</p>
+      <p class="fine" id="homeBizStatus">Submitting opens your email app with the request addressed to certworksdfw@gmail.com. We reply by email with either a custom per-employee quote or an honest note that we cannot offer that certification yet.</p>
     </form>
     <aside class="form-side">
       <figure class="photo">
@@ -385,7 +439,7 @@
       </figure>
       <div class="form-side-note">
         <h3>What happens next</h3>
-        <p>1. We check whether we can staff the certification you named.<br>2. We match a certified instructor and send your custom per-employee quote.<br>3. You approve it, reserve with 50%, and the balance is due 7 days before class. Exam vouchers are included once payment clears.</p>
+        <p>1. We check whether we can staff the certification you named.<br>2. We reply by email with a custom per-employee quote, or tell you straight if we cannot offer it yet.<br>3. No obligation until you approve the quote; the quote spells out the full price and payment schedule up front.</p>
       </div>
     </aside>
     </div>
@@ -470,18 +524,14 @@
 
   <!-- EXPLORE HUB -->
   <section class="explore-hub" style="padding-top:24px"><div class="wrap">
-    <div class="sec-head"><h2>Explore CertWorks DFW</h2><p>Start with training for your business, our main service. The pilot class for individuals, pricing, and the courses coming next are here too, further down.</p></div>
+    <div class="sec-head"><h2>Explore CertWorks DFW</h2><p>Everything else on the site, in one place: the pilot class for individuals, pricing, promotions, and the demand and pay research behind the certifications.</p></div>
     <div class="grid3">
-      <a class="card" href="#business" style="text-decoration:none;color:var(--ink)"><h3>For Business, Our Main Service →</h3><p>Private, on-site training for your employees only, with an instructor assigned to your team. Priced per employee by custom quote, 50% reserves your date, balance due 7 days before class.</p></a>
-      <a class="card" href="#home-quote" style="text-decoration:none;color:var(--ink)"><h3>Request a Business Quote →</h3><p>Name the certification and a rough headcount, up to 10, 15, 20, or more, and we will confirm whether we can staff it and send your quote.</p></a>
-      <a class="card" href="#pricing" style="text-decoration:none;color:var(--ink)"><h3>Pricing &amp; Payment →</h3><p>How business quotes and payment work, plus the individual pilot seat price and what is included.</p></a>
       <a class="card" href="#pilot" style="text-decoration:none;color:var(--ink)"><h3>For Individuals: The AWS Pilot Class →</h3><p>The full pilot story for people signing up on their own: the instructor standard, what the two days cover, and how the presale works.</p></a>
+      <a class="card" href="#pricing" style="text-decoration:none;color:var(--ink)"><h3>Pricing &amp; Payment →</h3><p>How business quotes and payment work, plus the individual pilot seat price and what is included.</p></a>
       <a class="card" href="#promotions" style="text-decoration:none;color:var(--ink)"><h3>Promotions →</h3><p>Referral Champion and the Top Student Award: the two pilot offers, explained in full with their rules.</p></a>
       <a class="card" href="#careers" style="text-decoration:none;color:var(--ink)"><h3>Jobs &amp; Pay →</h3><p>The demand and pay research behind these certifications, with sources shown next to every figure.</p></a>
-      <a class="card" href="#faq" style="text-decoration:none;color:var(--ink)"><h3>FAQ →</h3><p>Where the class is, how testing works, gifting, cancellations, and the rest of the common questions.</p></a>
       <a class="card" href="#interest" style="text-decoration:none;color:var(--ink)"><h3>Register Interest →</h3><p>The sign-up form for future cohorts, gifts, team seats, and business quotes.</p></a>
       <a class="card" href="#teach" style="text-decoration:none;color:var(--ink)"><h3>Teach With Us →</h3><p>Certified and based in Dallas-Fort Worth? Apply to teach a class.</p></a>
-      <a class="card" href="#contact" style="text-decoration:none;color:var(--ink)"><h3>Contact Us →</h3><p>Questions about a class, training for your business, or teaching with us? Send us a message and we will reply by email.</p></a>
     </div>
   </div></section>
 </main>
@@ -617,7 +667,7 @@
       <div class="card"><span class="tag">Coming soon, future classes</span><h3>Two-pay plan</h3><p><strong style="color:var(--ink);font-size:22px">$449.50 × 2</strong></p><p><strong>Not available for the pilot.</strong> Planned for future classes: half when you book, half one week before class. We can offer it later because the venue and instructor aren't paid until after sales close, but pilot tickets are pay-in-full only.</p></div>
       <div class="card"><span class="tag">Coming soon, future classes</span><h3>Affirm</h3><p><strong style="color:var(--ink);font-size:22px">Monthly payments</strong></p><p><strong>Not available for the pilot.</strong> Longer-term monthly payments at checkout are planned for future classes, subject to Affirm eligibility. For the pilot, it's pay in full on Eventbrite.</p></div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>Sending your team? Book the class built for businesses</h3><p style="margin:0 0 10px">The better route for employers is our main service: <a href="#business"><strong>private, on-site training for your employees only</strong></a>, a dedicated class at your workplace with an instructor assigned to your team, priced per employee by custom quote from how many employees are training and which certification you choose. We don't post business rates.</p><p style="margin:0 0 10px"><strong style="color:var(--ink)">Business payment terms:</strong> 50% is due when the class is reserved, that reserves your date and locks in your instructor, and the balance is due 7 days before the class starts. Exam vouchers are included once payment clears, and invoicing for businesses is confirmed in your quote.</p><p style="margin:0">Individuals can still buy pilot seats pay-in-full on Eventbrite, but a private class is the offer designed for companies training a team.</p></div>
+    <div class="card" style="margin-top:16px"><h3>Sending your team? Book the class built for businesses</h3><p style="margin:0 0 10px">The better route for employers is our main service: <a href="#business"><strong>private, on-site training for your employees only</strong></a>, a dedicated class at your workplace with an instructor assigned to your team, priced per employee by custom quote from how many employees are training and which certification you choose. We don't post business rates.</p><p style="margin:0 0 10px"><strong style="color:var(--ink)">Business payment terms:</strong> 50% reserves your date and locks in your instructor, with the balance due 7 days before class; the full terms are spelled out on the <a href="#business"><strong>For Business page</strong></a> and in your quote.</p><p style="margin:0">Individuals can still buy pilot seats pay-in-full on Eventbrite, but a private class is the offer designed for companies training a team.</p></div>
   </div></section>
 
 </main>
@@ -627,7 +677,7 @@
 
   <!-- FOR SMALL BUSINESSES, PRIVATE / CUSTOM TRAINING -->
   <section id="business" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>For Business: certification training for your team, our main service</h2><p>This is the service CertWorks DFW is built around: employer-sponsored certification training for your employees, delivered at your workplace. Don't send your people into a public cohort one seat at a time, book a dedicated class for your company instead. A certified instructor comes to your site in Dallas–Fort Worth, trains your employees only, and tailors the class to your goals and schedule. There is no venue for you to rent. We don't post rates for businesses, tell us how many employees are training and which certification you want, and we'll send you a custom per-employee quote built from that.</p></div>
+    <div class="sec-head"><h2>For Business: certification training for your team, our main service</h2><p>This is the service CertWorks DFW is built around: employer-sponsored certification training for your employees, delivered at your workplace. Don't send your people into a public cohort one seat at a time, book a dedicated class for your company instead.</p><p>A certified instructor comes to your site in Dallas–Fort Worth, trains your employees only, and tailors the class to your goals and schedule. There is no venue for you to rent. We don't post rates for businesses, tell us how many employees are training and which certification you want, and we'll send you a custom per-employee quote built from that.</p></div>
 
     <div class="grid3">
       <div class="card"><span class="tag hot">Your team only</span><h3>A cohort that's just your business</h3><p>Your employees train together, in a closed class with no outside students. That means the examples, pace, and lab time can focus on the tools and situations your team actually deals with at work.</p><ul><li>We assign an instructor to come to your site in Dallas–Fort Worth, no venue to rent</li><li>Or bring your team to our DFW classroom, if you prefer</li><li>Weekend or weekday scheduling built around your business hours</li><li>Scales with your team, classes are quoted per employee for groups of 10, 20, or more</li></ul></div>
@@ -654,13 +704,7 @@
           <li><strong style="color:var(--ink)">What's included</strong>, labs, materials, and exam vouchers, bundled or not</li>
         </ul>
         <p style="margin-top:10px">Send us those details and you'll get the full number up front, before you commit, and invoicing for businesses is available on private bookings, confirmed in your quote.</p>
-        <h3 style="margin-top:18px">Payment terms for business bookings</h3>
-        <ul>
-          <li><strong style="color:var(--ink)">50% due when the class is reserved</strong>, the deposit reserves your date and locks in your instructor</li>
-          <li><strong style="color:var(--ink)">Balance due 7 days before the class starts</strong>, the remaining 50% is paid a week ahead of day one</li>
-          <li><strong style="color:var(--ink)">Exam vouchers included once payment clears</strong>, every employee in the class gets their voucher as part of the booking</li>
-        </ul>
-        <p style="margin-top:10px">No surprise charges and nothing else due at the door: approve the quote, reserve with half, and settle the balance a week before your team trains.</p>
+        <p style="margin-top:12px">Payment follows the steps in <strong style="color:var(--ink)">How it works</strong> on this page: 50% reserves your date and locks in your instructor, the balance is due 7 days before class, and exam vouchers are included once payment clears. No surprise charges and nothing else due at the door.</p>
       </div>
     </div>
 
@@ -671,7 +715,6 @@
           <h3>No posted rates for businesses, get a custom quote</h3>
           <p>Private training isn't priced off a list. Your quote depends on how many seats you need and which certification your team is training for, along with the class length and location, so we quote each business individually instead of posting a rate that wouldn't fit.</p>
           <p>Send us your information, how many seats you need, and the certification you want, and we'll reply with a custom quote for your team. No obligation until you approve it.</p>
-          <p><strong style="color:#f0eee8">How payment works:</strong> 50% is due when the class is reserved, that reserves your date and locks in your instructor, and the balance is due 7 days before the class starts. Exam vouchers are included once payment clears.</p>
           <button type="button" class="hire-btn">Request a custom quote →</button>
           <p class="hire-mail">Prefer email? Write to <a href="mailto:certworksdfw@gmail.com">certworksdfw@gmail.com</a> with your company, how many seats you need, and the certification you're after.</p>
         </div>
@@ -686,7 +729,7 @@
       </div>
     </div>
 
-    <div class="how-interest" style="margin-top:16px;margin-bottom:0"><strong>Run a business and want your own class?</strong> Use the request form below: tell us which certification your team needs, from our list, or one that isn't on it, and how many employees need it. We check whether we can staff that certification with a certified instructor and reply honestly: if we can offer it, you get an instructor match and a custom per-employee quote; if we can't, we'll tell you that straight. When you reserve, 50% is due to hold your date and lock in your instructor, with the balance due 7 days before the class starts.<br><a class="btn" href="#biz-request" style="display:inline-block;width:auto;margin-top:12px;padding:12px 18px;font-size:15px">Request a certification for your team →</a></div>
+    <div class="how-interest" style="margin-top:16px;margin-bottom:0"><strong>Run a business and want your own class?</strong> Use the request form below: tell us which certification your team needs, from our list, or one that isn't on it, and how many employees need it. We check whether we can staff that certification with a certified instructor and reply honestly: if we can offer it, you get an instructor match and a custom per-employee quote; if we can't, we'll tell you that straight.<br><a class="btn" href="#biz-request" style="display:inline-block;width:auto;margin-top:12px;padding:12px 18px;font-size:15px">Request a certification for your team →</a></div>
 
     <form class="form-card" id="biz-request" style="margin-top:16px">
       <h3 style="font-size:21px;margin-bottom:6px">Request a certification for your team</h3>
@@ -699,11 +742,13 @@
         <div class="field"><label for="bCert">Which certification does your team need?</label>
           <select id="bCert" required>
             <option>AWS Certified Cloud Practitioner</option>
+            <option>AWS AI Practitioner</option>
             <option>CompTIA A+</option>
             <option>CompTIA Network+</option>
             <option>CompTIA Security+</option>
             <option>Cisco CCNA</option>
             <option>Microsoft Azure Fundamentals (AZ-900)</option>
+            <option>Microsoft AI Fundamentals (AI-900)</option>
             <option>ITIL 4 Foundation</option>
             <option>AWS Certified Solutions Architect Associate</option>
             <option>Another certification, name it in the next field</option>
@@ -880,7 +925,7 @@
 
   <!-- INTEREST FORM -->
   <section id="interest" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2>Book training for your business, reserve, gift, or just register interest</h2><p>Most people start here with a business booking, our main service. For businesses we reply with a custom quote for a private, on-site class: we don't post business rates, so just give us your information, how many employees are training, and which certification you want, and we'll price it per employee from that and match an instructor to your team. Business payment is 50% due when the class is reserved (that reserves your date and locks in your instructor) with the balance due 7 days before the class starts, and exam vouchers are included once payment clears. Individuals: pilot tickets are live on Eventbrite, so you can get tickets there directly using the button on the home page. <strong>Coming here from the business section?</strong> Your request should already be selected below. Just add your name and email. Looking for a Coming Soon course instead? Each course page has its own short interest form, already set to that certification. This form opens an email. Nothing is charged here.</p></div>
+    <div class="sec-head"><h2>Book business training, reserve a seat, or register interest</h2><p>Most people start here with a business booking, our main service. For businesses we reply with a custom quote for a private, on-site class: we don't post business rates, so just give us your information, how many employees are training, and which certification you want, and we'll price it per employee from that and match an instructor to your team. Individuals: pilot tickets are live on Eventbrite, so you can get tickets there directly using the button on the home page. <strong>Coming here from the business section?</strong> Your request should already be selected below. Just add your name and email. Looking for a Coming Soon course instead? Each course page has its own short interest form, already set to that certification. This form opens an email. Nothing is charged here.</p></div>
     <div class="form-layout">
     <form class="form-card" id="interestForm">
       <div class="form-grid">
@@ -1009,6 +1054,7 @@
 </main>
 
 <main id="promoChannelsView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
 
   <!-- PROMOTION CHANNELS (saved) -->
   <section style="padding-top:0"><div class="wrap">
@@ -1279,7 +1325,7 @@
 <!-- TEACH WITH US, INSTRUCTOR SIGN-UP VIEW -->
 <main id="teachView" hidden>
   <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
-    <a class="back-link" href="#instructor">← Back to the boot camp page</a>
+    <a class="back-link" href="#home">← Back to home</a>
     <div class="sec-head" style="max-width:760px">
       <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Teach With Us</h2>
       <p>We run small, in-person certification boot camps in Dallas–Fort Worth and we hire certified local instructors to teach them. If you hold the certification, have done the work in the field, and can run a hands-on class, we'd like to hear from you.</p>
@@ -1339,7 +1385,7 @@
 <!-- PRIVACY VIEW -->
 <main id="privacyView" hidden>
   <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
-    <a class="back-link" href="#instructor">← Back to the boot camp page</a>
+    <a class="back-link" href="#home">← Back to home</a>
     <div class="sec-head" style="max-width:760px">
       <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Privacy Policy</h2>
       <p>In plain language: what we collect, why, and what we never do with it.</p>
@@ -1366,7 +1412,7 @@
 <!-- TERMS VIEW -->
 <main id="termsView" hidden>
   <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
-    <a class="back-link" href="#instructor">← Back to the boot camp page</a>
+    <a class="back-link" href="#home">← Back to home</a>
     <div class="sec-head" style="max-width:760px">
       <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Terms</h2>
       <p>In plain language: what you're buying, and what happens if a class doesn't run.</p>
@@ -1400,6 +1446,34 @@
   <p class="src">Open questions, stated plainly: no DFW-specific posting count naming Cloud Practitioner was found, its demand case rests on platform share, employer mix, and candidate interest rather than a direct count. The exact venue, and the named instructor, are confirmed only after the Jan 9 presale close.</p>
 </div></footer>
 
+<script>
+/* Image safety net: if an image fails to load (stale cache, interrupted
+   deploy, dropped connection), retry it once with a fresh request. If it
+   still fails, hide its figure so the page never shows a broken-image box. */
+(function(){
+  function heal(img){
+    if(img.complete && img.naturalWidth>0) return;
+    if(!img.dataset.healTried){
+      img.dataset.healTried='1';
+      var src=img.getAttribute('src');
+      if(src){ img.src=src+(src.indexOf('?')===-1?'?':'&')+'retry=1'; return; }
+    }
+    var fig=img.closest('figure');
+    if(fig){ fig.style.display='none'; } else { img.style.display='none'; }
+  }
+  function watch(img){
+    if(img.complete){ heal(img); return; }
+    img.addEventListener('error',function(){ heal(img); });
+    img.addEventListener('load',function(){
+      if(img.dataset.healTried && img.naturalWidth===0) heal(img);
+    });
+  }
+  document.querySelectorAll('img').forEach(watch);
+  window.addEventListener('load',function(){
+    document.querySelectorAll('img').forEach(heal);
+  });
+})();
+</script>
 <script>
 (function(){
   var EARLY=899, seats=1;
@@ -1655,6 +1729,72 @@
       if(st) st.innerHTML='Your email app should now open with your interest filled in, just press send there. If it didn\u2019t open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+body.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
     });
   });
+})();
+</script>
+<script>
+/* Header navigation: hamburger panel on small screens, grouped dropdowns, current-page highlight */
+(function(){
+  var toggle=document.getElementById('navToggle'), nav=document.getElementById('siteNav');
+  if(!toggle||!nav) return;
+  var subs=Array.prototype.slice.call(nav.querySelectorAll('.has-sub'));
+  function closeSubs(except){
+    subs.forEach(function(li){
+      if(li!==except){
+        li.classList.remove('open');
+        var b=li.querySelector('.nav-sub-btn');
+        if(b) b.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  function closeNav(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Open menu');
+    closeSubs(null);
+  }
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(!open) closeSubs(null);
+  });
+  subs.forEach(function(li){
+    var btn=li.querySelector('.nav-sub-btn');
+    btn.addEventListener('click',function(){
+      var willOpen=!li.classList.contains('open');
+      closeSubs(li);
+      li.classList.toggle('open',willOpen);
+      btn.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ closeNav(); });
+  });
+  document.addEventListener('click',function(e){
+    if(!nav.contains(e.target) && !toggle.contains(e.target)){
+      closeSubs(null);
+      if(window.innerWidth<=900 && nav.classList.contains('open')) closeNav();
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeSubs(null); if(nav.classList.contains('open')) closeNav(); }
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>900) closeNav();
+  });
+  var certHashes=['#cert-aplus','#cert-network','#cert-ccna','#cert-security','#cert-az900','#cert-itil','#cert-saa'];
+  function setActive(){
+    var h=location.hash||'#home';
+    nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('active',a.getAttribute('href')===h); });
+    subs.forEach(function(li){
+      var btn=li.querySelector('.nav-sub-btn'), on=false;
+      li.querySelectorAll('.sub a').forEach(function(a){ if(a.classList.contains('active')) on=true; });
+      if(li.querySelector('a[href="#next"]') && certHashes.indexOf(h)>-1) on=true;
+      btn.classList.toggle('active',on);
+    });
+  }
+  window.addEventListener('hashchange',setActive);
+  setActive();
 })();
 </script>
 </body>
