@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CertWorks DFW, On-Site Certification Training for Your Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ec; --surface:#ffffff; --surface2:#ece9e0; --ink:#171a1e; --muted:#5a6068; --line:#d8d3c6;
+    --accent:#c75100; --accent-ink:#ffffff; --accent-soft:#fdeee0; --dark:#171a1e; --dark2:#22262c; --gold:#e88b1a;
+    --green:#1d6b4a; --green-soft:#e2efe7; --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121417; --surface:#1b1e23; --surface2:#24282f; --ink:#f0eee8; --muted:#a7adb6; --line:#343943; --accent:#f0832a; --accent-soft:#3a2612; --green-soft:#173528; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;margin:0}
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  /* top bar: slim nav, grouped dropdowns, hamburger menu on small screens */
+  .bar{position:sticky;top:0;z-index:30;background:var(--dark);color:#f4f2ec;border-bottom:3px solid var(--gold)}
+  .bar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+  .brand{font-family:"Archivo";font-weight:900;letter-spacing:.02em;font-size:15px;text-transform:uppercase;color:#f4f2ec;text-decoration:none;white-space:nowrap;padding:6px 0}
+  .brand span{color:var(--gold)}
+  .site-nav{margin-left:auto}
+  .nav-list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+  .nav-list>li{position:relative}
+  .site-nav a,.nav-sub-btn{color:#e8e5dc;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-family:inherit;cursor:pointer}
+  .site-nav a:hover,.nav-sub-btn:hover{background:#2b3038}
+  .site-nav a:focus-visible,.nav-sub-btn:focus-visible,.nav-toggle:focus-visible,.brand:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .site-nav a.active,.nav-sub-btn.active{color:var(--gold)}
+  .site-nav a.cta{background:var(--gold);color:#171a1e;margin-left:8px}
+  .site-nav a.cta:hover{background:var(--gold);filter:brightness(1.08)}
+  .chev{font-size:10px;line-height:1;transition:transform .15s ease}
+  .has-sub.open .chev{transform:rotate(180deg)}
+  .sub{position:absolute;top:calc(100% + 4px);left:0;min-width:248px;background:#22262c;border:1px solid #3a404a;border-radius:12px;padding:6px;display:none;flex-direction:column;box-shadow:0 16px 32px rgba(0,0,0,.35)}
+  .sub a{display:flex;padding:10px 12px}
+  .has-sub.open .sub{display:flex}
+  @media (hover:hover) and (min-width:901px){
+    .has-sub:hover .sub,.has-sub:focus-within .sub{display:flex}
+    .has-sub:hover .chev,.has-sub:focus-within .chev{transform:rotate(180deg)}
+  }
+  .nav-toggle{display:none;margin-left:auto;background:none;border:1px solid #3a404a;border-radius:10px;color:#f4f2ec;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;cursor:pointer;align-items:center;gap:10px}
+  .nav-toggle-bars{display:inline-flex;flex-direction:column;gap:4px}
+  .nav-toggle-bars span{display:block;width:20px;height:2px;background:#f4f2ec;border-radius:2px;transition:transform .15s ease,opacity .15s ease}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  @media (max-width:900px){
+    .nav-toggle{display:inline-flex}
+    .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);border-bottom:3px solid var(--gold);padding:8px 20px 16px;margin-left:0;max-height:calc(100dvh - 64px);overflow-y:auto;box-shadow:0 18px 30px rgba(0,0,0,.3)}
+    .site-nav.open{display:block}
+    .nav-list{flex-direction:column;align-items:stretch;gap:2px}
+    .nav-list>li{position:static}
+    .site-nav a,.nav-sub-btn{width:100%;justify-content:space-between;padding:12px;font-size:15px}
+    .sub{position:static;min-width:0;box-shadow:none;border:0;background:#1d2127;border-radius:10px;padding:4px;margin:0 0 4px}
+    .sub a{padding:11px 14px}
+    .site-nav a.cta{margin:10px 0 0;justify-content:center}
+  }
+  /* hero */
+  .hero{padding:44px 0 36px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
+  .pill{display:inline-flex;gap:8px;align-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  .hero h1{font-size:clamp(38px,6vw,62px);font-weight:900;letter-spacing:-.02em;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 20px}
+  .hero-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+  .hero-points li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;font-weight:600}
+  .hero-points li span{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+  .gift-note{background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:14px 16px;font-size:15px}
+  .gift-note strong{color:var(--green)}
+  @media (prefers-color-scheme: dark){ .gift-note strong{color:#7fd6ab} }
+  /* ticket card */
+  .ticket{background:var(--surface);border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+  .ticket-head{background:var(--dark);color:#f4f2ec;padding:18px 20px}
+  .ticket-head .t1{font-family:"Archivo";font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .ticket-head .t2{font-family:"Archivo";font-weight:900;font-size:24px;margin-top:4px}
+  .ticket-body{padding:20px}
+  .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price{font-family:"Archivo";font-weight:900;font-size:44px}
+  .was{color:var(--muted);text-decoration:line-through;font-size:20px;font-weight:700}
+  .save{background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .due{font-size:14px;color:var(--muted);margin:4px 0 16px}
+  .due strong{color:var(--ink)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);padding:6px;border-radius:12px;margin-bottom:14px}
+  .seg button{border:0;background:transparent;border-radius:8px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:8px 4px;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  .plan-detail{font-size:14px;background:var(--surface2);border-radius:10px;padding:12px 14px;margin-bottom:16px;min-height:64px}
+  .qty-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .qty-row label{font-weight:700;font-size:14px}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;flex:0 0 auto}
+  .qty button{width:44px;min-width:44px;border:0;background:var(--surface2);font-size:20px;cursor:pointer;flex:0 0 auto}
+  .qty button:first-child{border-radius:9px 0 0 9px}
+  .qty button:last-child{border-radius:0 9px 9px 0}
+  .qty output{min-width:40px;text-align:center;font-weight:800;font-family:"IBM Plex Mono"}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;cursor:pointer}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+  .btn{display:block;width:100%;text-align:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:17px;border:0;border-radius:12px;padding:15px 16px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.secondary{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-top:10px;font-size:15px;padding:12px}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .ticket ul.inc{list-style:none;margin:0 0 6px;padding:0}
+  .ticket ul.inc li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-bottom:1px dashed var(--line)}
+  .ticket ul.inc li:last-child{border-bottom:0}
+  .ticket ul.inc li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+  /* sections */
+  section{padding:38px 0}
+  .sec-head{max-width:720px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.01em;margin-bottom:8px}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+  .dark-band{background:var(--dark);color:#f0eee8;border-radius:22px;padding:32px}
+  .dark-band .sec-head p{color:#b9bec7}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{border:1px solid #3a404a;border-radius:12px;padding:16px}
+  .stat b{display:block;font-family:"Archivo";font-size:30px;font-weight:900;color:var(--gold)}
+  .stat span{font-size:13.5px;color:#c6cad2}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+  .card p,.card li{font-size:15px;color:var(--muted)}
+  .card ul{margin:8px 0 0;padding-left:18px}
+  .card li{margin-bottom:6px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);margin-bottom:10px}
+  .tag.hot{background:var(--accent-soft);color:var(--accent)}
+  .tag.soon{background:var(--dark);color:#f4f2ec}
+  @media (prefers-color-scheme: dark){ .tag.soon{background:#f0eee8;color:#171a1e} }
+  .how-interest{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:15px}
+  .how-interest strong{color:var(--accent)}
+  /* hire an instructor card */
+  .hire-card{background:var(--dark);color:#f0eee8;border-radius:var(--radius);padding:24px;margin-top:16px;border-top:5px solid var(--gold)}
+  .hire-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
+  .hire-tag{background:#22262c;color:var(--gold)}
+  .hire-card h3{font-size:25px;color:#f0eee8;margin-bottom:10px}
+  .hire-card p{color:#c6cad2;font-size:15px;margin:0 0 12px}
+  .hire-btn{display:inline-block;background:var(--gold);color:#171a1e;border:0;border-radius:10px;font:inherit;font-weight:800;font-size:15px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .hire-btn:hover{filter:brightness(1.07)}
+  .hire-btn.picked{background:var(--green);color:#fff}
+  .hire-mail{margin:12px 0 0 !important;font-size:14.5px}
+  .hire-mail a{color:var(--gold);font-weight:700}
+  .hire-tiers{display:grid;gap:10px;align-content:start}
+  .hire-tier{border:1px solid #3a404a;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;background:#1d2127;flex-wrap:wrap}
+  .hire-tier>div:first-child{flex:1;min-width:130px}
+  .hire-tier-name{font-family:"Archivo";font-weight:800;font-size:16.5px;color:#f0eee8}
+  .hire-tier-note{font-size:13.5px;color:#a7adb6;margin-top:2px}
+  .hire-tier-price{font-family:"Archivo";font-weight:900;font-size:27px;color:var(--gold);white-space:nowrap}
+  .hire-tier-price span{font-size:15px;font-weight:700}
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cert-card{display:flex;flex-direction:column}
+  .cert-card .cert-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cert-card .voucher{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .cert-card .voucher b{color:var(--ink)}
+  .cert-card h3{font-size:19px;line-height:1.15}
+  .cert-card .demand{font-size:14.5px;color:var(--ink);font-weight:600;margin:8px 0 6px}
+  .cert-card p{margin:0 0 8px}
+  .cert-meta{list-style:none;margin:6px 0 14px;padding:10px 0 0;border-top:1px dashed var(--line)}
+  .cert-meta li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 16px;position:relative}
+  .cert-meta li::before{content:"-";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .cert-meta li b{color:var(--ink)}
+  #homeMore{display:flex;flex-direction:column}
+  #homeMore #next{order:2}
+  .site-banner{margin:0 auto;max-width:1160px;padding:18px 20px 0}
+  .site-banner img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:center 38%;border-radius:16px;border:1px solid var(--line)}
+  @media (max-width:560px){ .site-banner img{max-height:none} }
+  .course-link{display:block;margin-top:auto;width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:10px;font:inherit;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer;text-align:center;text-decoration:none}
+  .course-link:hover{background:var(--ink);color:var(--bg)}
+  .cert-page-head{max-width:760px;margin-bottom:22px}
+  .cert-page-head h2{font-size:clamp(28px,4.2vw,40px);font-weight:900;letter-spacing:-.01em;margin:10px 0 8px}
+  .cert-page-head p{color:var(--muted);margin:0;font-size:16.5px}
+  .len-line{font-size:16px;margin:14px 0 0}
+  .len-line b{color:var(--accent)}
+  .interest-btn{margin-top:auto;width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:10px;font:inherit;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer}
+  .interest-btn:hover{background:var(--ink);color:var(--bg)}
+  .interest-btn.picked{background:var(--green);border-color:var(--green);color:#fff}
+  .also-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .also-card{display:flex;flex-direction:column}
+  .also-card h3{font-size:17px}
+  /* instructor + overview */
+  [hidden]{display:none !important}
+  .instructor-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;align-items:stretch}
+  .profile-card{background:var(--dark);color:#f0eee8;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .profile-card .avatar{width:84px;height:84px;border-radius:50%;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Archivo";font-weight:900;font-size:15px;color:var(--gold);text-align:center;line-height:1.2;padding:8px;margin-bottom:16px}
+  .profile-card h3{font-size:24px;color:#f0eee8}
+  .profile-card .role{color:var(--gold);font-weight:700;font-size:14.5px;margin:6px 0 12px}
+  .profile-card p{color:#c6cad2;font-size:15px;margin:0 0 14px}
+  .profile-card .announce{background:#22262c;border:1px solid #3a404a;border-radius:10px;padding:12px 14px;font-size:14.5px;color:#f0eee8;margin-top:auto}
+  .std-list{list-style:none;margin:0;padding:0}
+  .std-list li{padding:10px 0 10px 30px;position:relative;font-size:15.5px;border-bottom:1px dashed var(--line)}
+  .std-list li:last-child{border-bottom:0}
+  .std-list li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+  .std-list li span{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .overview-grid .card h3 .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:14px;display:block;margin-bottom:6px;letter-spacing:.06em}
+  .included-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .teach-wrap{max-width:860px}
+  .back-link{display:inline-block;font-weight:700;margin-bottom:18px}
+  /* statistics */
+  .demand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .demand-card b{display:block;font-family:"Archivo";font-size:38px;font-weight:900;letter-spacing:-.01em}
+  .demand-card .what{font-weight:700;font-size:15.5px;margin:4px 0 6px}
+  .src-line{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pay-card .range{display:block;font-family:"Archivo";font-size:24px;font-weight:900;letter-spacing:-.01em;margin:4px 0 6px}
+  .pay-card h3{font-size:16.5px}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .share-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600}
+  .share-chip b{font-family:"Archivo"}
+  .noguarantee{border:2px solid var(--ink);border-radius:14px;background:var(--surface);padding:20px 22px;margin-top:20px}
+  .noguarantee h3{font-size:18px;margin-bottom:8px}
+  .noguarantee p{margin:0;font-size:15px}
+  /* schedule */
+  .day{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .day:last-child{border-bottom:0}
+  .day .when{font-family:"IBM Plex Mono";font-weight:600;font-size:14px}
+  .day .when b{display:block;font-family:"Archivo";font-size:17px}
+  .day h3{font-size:18px;margin-bottom:6px}
+  .day p{margin:0;color:var(--muted);font-size:15px}
+  /* timeline */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:12px;padding:18px}
+  .step .d{font-family:"IBM Plex Mono";font-size:13px;font-weight:600;color:var(--accent)}
+  .step h3{font-size:17px;margin:6px 0}
+  .step p{font-size:14.5px;color:var(--muted);margin:0}
+  /* compare table -> cards on mobile */
+  .compare{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .compare th,.compare td{padding:13px 15px;text-align:left;font-size:15px;border-bottom:1px solid var(--line);vertical-align:top}
+  .compare th{font-family:"Archivo";font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:var(--surface2)}
+  .compare tr:last-child td{border-bottom:0}
+  .compare td.num{font-family:"IBM Plex Mono";font-weight:600;white-space:nowrap}
+  /* faq */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:6px 18px;font-size:16px}
+  details p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:15px}
+  /* form */
+  .form-card{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:24px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  .field.full{grid-column:1/-1}
+  .promo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .promo{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px}
+  .promo h3{font-size:16px;margin-bottom:5px}
+  .promo p{font-size:14px;color:var(--muted);margin:0}
+  /* photos */
+  .photo{margin:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--surface2)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .photo figcaption{font-size:13px;color:var(--muted);padding:10px 14px;background:var(--surface);line-height:1.45}
+  .photo figcaption strong{color:var(--ink)}
+  .hero-photo{margin-top:28px}
+  .hero-photo img{aspect-ratio:16/7.2;max-height:460px}
+  .band-photo{margin-bottom:24px;border-color:#3a404a}
+  .band-photo img{aspect-ratio:16/6.5;max-height:320px}
+  .band-photo figcaption{background:#22262c;color:#c6cad2}
+  .band-photo figcaption strong{color:#f0eee8}
+  .photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .photo-duo .photo img{aspect-ratio:3/2}
+  .wide-photo{margin:0 0 8px}
+  .wide-photo img{aspect-ratio:16/6.8;max-height:380px}
+  .form-layout{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;align-items:start}
+  .form-side .photo img{aspect-ratio:4/4.6}
+  .form-side-note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+  .form-side-note h3{font-size:16px;margin-bottom:6px}
+  .form-side-note p{font-size:14.5px;color:var(--muted);margin:0}
+  .cohort-visuals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .cohort-visuals .photo img{aspect-ratio:16/10}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  .src{margin:6px 0}
+  @media (max-width:900px){
+    .hero-grid,.grid2,.form-layout,.instructor-grid,.hire-grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:1fr 1fr}
+    .pay-grid{grid-template-columns:1fr 1fr}
+    .grid3,.steps,.promo-list{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .ticket{box-shadow:5px 5px 0 var(--ink)}
+    .form-side .photo img{aspect-ratio:16/9}
+  }
+  @media (max-width:560px){
+    .grid3,.steps,.promo-list,.hero-points,.form-grid,.photo-duo,.cohort-visuals,.cert-grid,.also-row,.overview-grid,.included-row,.demand-grid,.pay-grid{grid-template-columns:1fr}
+    .hero-photo img{aspect-ratio:4/3}
+    .wide-photo img,.band-photo img{aspect-ratio:16/10}
+    .day{grid-template-columns:1fr;gap:6px}
+    .compare thead{display:none}
+    .compare td{display:block;border-bottom:0;padding:6px 15px}
+    .compare tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+    .compare td:first-child{font-weight:800}
+  }
+  /* Homepage: employer training leads, pilot is secondary */
+  #mainView{display:flex;flex-direction:column}
+  #mainView .site-banner{order:0}
+  #mainView .biz-hero{order:1}
+  #mainView .biz-quote{order:2}
+  #mainView .biz-certs{order:3}
+  #mainView .explore-hub{order:4}
+  #mainView #pilotStrip{order:5}
+  .biz-hero{padding-bottom:8px}
+  .biz-quote .form-card{border-color:var(--accent)}
+  .cert-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .cert-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+  #pilotStrip{padding-top:8px;padding-bottom:28px}
+  #pilotStrip .hero-grid{grid-template-columns:1fr}
+  #pilotStrip .ticket{box-shadow:none;border-width:1px;max-width:760px}
+  #pilotStrip .ticket .price{font-size:30px}
+  #pilotStrip .hero-photo{display:none}
+  #pilotStrip .gift-note{font-size:14px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#home">CertWorks <span>DFW</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Site">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#business">For Business</a></li>
+        <li class="has-sub">
+          <button class="nav-sub-btn" type="button" aria-expanded="false" aria-haspopup="true">Training <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="sub">
+            <a href="#next">Certifications</a>
+            <a href="#pilot">For Individuals: AWS Pilot Class</a>
+            <a href="#pricing">Pricing &amp; Payment</a>
+            <a href="#promotions">Promotions</a>
+          </div>
+        </li>
+        <li class="has-sub">
+          <button class="nav-sub-btn" type="button" aria-expanded="false" aria-haspopup="true">About <span class="chev" aria-hidden="true">▾</span></button>
+          <div class="sub">
+            <a href="#careers">Jobs &amp; Pay</a>
+            <a href="#teach">Teach With Us</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </li>
+        <li><a class="cta" href="#home-quote">Get a business quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="mainView">
+  <figure class="site-banner">
+    <img src="assets/certworks-brand-banner.jpg" alt="CertWorks DFW brand banner: hands-on certification bootcamps, intensive exam prep with hands-on labs in the Dallas-Fort Worth metroplex" loading="eager">
+  </figure>
+
+  <!-- CORPORATE LEAD, OUR MAIN SERVICE: this is what LinkedIn and ad traffic lands on -->
+  <section class="biz-hero" style="padding-bottom:0"><div class="wrap">
+    <div class="sec-head" style="max-width:820px"><span class="pill">● For employers · On-site employee training · Dallas–Fort Worth</span>
+    <h1 style="font-size:clamp(36px,5.5vw,56px);font-weight:900;letter-spacing:-.02em;margin:16px 0 12px">Certification training for your employees, <span style="color:var(--accent)">at your workplace.</span></h1>
+    <p style="font-size:18px">This is the program our ads are about: employer-based training for your team. We bring private, on-site certification training to your company anywhere in Dallas–Fort Worth: a certified instructor comes to your location and trains <strong>your employees only</strong>, in a closed class built around your team, your schedule, and the certification you choose. No venue to rent, no sending staff across town one seat at a time, and no mixing your team in with the general public.</p><p style="font-size:18px">Pricing is <strong>per employee</strong>, quoted from your headcount and the certification you pick, with invoicing available for businesses. Tell us what your team needs below and we will confirm whether we can staff it, then send a custom quote.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="tag hot">At your site</span><h3>We come to you</h3><p>Your instructor teaches at your office or facility anywhere in the DFW metroplex. Your team trains where they work, on your schedule, weekdays or weekends, and because the class runs at your site, there is no classroom rent built into your price.</p></div>
+      <div class="card"><span class="tag hot">Your employees only</span><h3>A closed class for your company</h3><p>Employer-sponsored training for your own staff, and nobody else. No outside students, so the pace, examples, and lab time focus on the tools and situations your team actually deals with at work.</p></div>
+      <div class="card"><span class="tag hot">Priced per employee</span><h3>Custom quote, no posted rates</h3><p>Tell us how many employees are training and which certification you want, and we send a custom per-employee quote with the full number up front, before you commit. Exam vouchers are included in the class once payment clears.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>How booking &amp; payment work for businesses</h3>
+      <div class="grid3" style="margin-top:10px">
+        <p style="margin:0"><strong style="color:var(--ink)">1 · Get your custom quote.</strong> Send your company, headcount, and certification. We match a certified instructor and send the full per-employee price up front.</p>
+        <p style="margin:0"><strong style="color:var(--ink)">2 · Reserve with 50%.</strong> A deposit of 50% of your quote is due when the class is reserved. That payment reserves your date and locks in your instructor.</p>
+        <p style="margin:0"><strong style="color:var(--ink)">3 · Balance 7 days before.</strong> The remaining balance is due 7 days before the class starts. Once payment clears, exam vouchers are included for every employee in the class.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px"><a class="btn" href="#home-quote" style="display:inline-block;width:auto;padding-left:22px;padding-right:22px">Request a quote for your team ↓</a> <a class="btn secondary" href="#business" style="display:inline-block;width:auto;margin-left:8px">Full details for businesses →</a></p>
+    <p style="font-size:14px;color:var(--muted);margin:10px 0 0">Training a team of up to 10, 15, 20, or more? The quote scales per employee from your rough headcount. Use the form right below: name the certification, give a rough team size, and we will tell you honestly whether we can offer it before any quote goes out.</p>
+  </div></section>
+
+  <!-- HOMEPAGE BUSINESS REQUEST FORM: the landing form for ad and LinkedIn traffic -->
+  <section class="biz-quote" id="home-quote" style="padding-top:26px;padding-bottom:0"><div class="wrap">
+    <div class="sec-head"><h2>Request training for your employees</h2><p>For companies only: tell us which certification your employees need and roughly how many people are training. We review every request against the certified instructors we can assign. If we can offer that certification, we reply with a custom per-employee quote; if we cannot staff it yet, we tell you that straight.</p></div>
+    <div class="form-layout">
+    <form class="form-card" id="homeBizForm">
+      <div class="form-grid">
+        <div class="field"><label for="hName">Your name</label><input id="hName" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="hEmail">Work email</label><input id="hEmail" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="hCompany">Company</label><input id="hCompany" required autocomplete="organization" placeholder="Company name"></div>
+        <div class="field"><label for="hPhone">Phone (optional)</label><input id="hPhone" type="tel" autocomplete="tel" placeholder="Phone number, optional"></div>
+        <div class="field"><label for="hCert">Which certification does your team need?</label>
+          <select id="hCert" required>
+            <option>AWS Certified Cloud Practitioner</option>
+            <option>AWS AI Practitioner</option>
+            <option>CompTIA A+</option>
+            <option>CompTIA Network+</option>
+            <option>CompTIA Security+</option>
+            <option>Cisco CCNA</option>
+            <option>Microsoft Azure Fundamentals (AZ-900)</option>
+            <option>Microsoft AI Fundamentals (AI-900)</option>
+            <option>ITIL 4 Foundation</option>
+            <option>AWS Certified Solutions Architect Associate</option>
+            <option>Another certification, name it in the next field</option>
+            <option>Not sure yet, help us choose</option>
+          </select></div>
+        <div class="field"><label for="hCertOther">Certification not on the list? Name it here</label><input id="hCertOther" placeholder="e.g. Microsoft Azure Administrator (AZ-104), optional"></div>
+        <div class="field"><label for="hTeamSize">How many employees need training? (rough estimate)</label>
+          <select id="hTeamSize" required>
+            <option>Up to 10 employees</option>
+            <option>Up to 15 employees</option>
+            <option>Up to 20 employees</option>
+            <option>More than 20 employees</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="hTiming">When are you hoping to run the class?</label>
+          <select id="hTiming">
+            <option>As soon as possible</option>
+            <option>Within the next 1–3 months</option>
+            <option>3–6 months out</option>
+            <option>Just exploring for now</option>
+          </select></div>
+        <div class="field full"><label for="hNotes">Anything we should know? (optional)</label><textarea id="hNotes" rows="3" placeholder="Preferred dates, your site location in DFW, your team's experience level, or the exact headcount if you know it"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:18px">Send my certification request</button>
+      <p class="fine" id="homeBizStatus">Submitting opens your email app with the request addressed to certworksdfw@gmail.com. We reply by email with either a custom per-employee quote or an honest note that we cannot offer that certification yet.</p>
+    </form>
+    <aside class="form-side">
+      <figure class="photo">
+        <img src="assets/hero-classroom.jpg" alt="Adults learning on laptops in a bright classroom while an instructor teaches at the front" loading="lazy">
+        <figcaption><strong>Training at your workplace:</strong> a certified instructor, hands-on labs, and a class made up of your employees only, scheduled around your business.</figcaption>
+      </figure>
+      <div class="form-side-note">
+        <h3>What happens next</h3>
+        <p>1. We check whether we can staff the certification you named.<br>2. We reply by email with a custom per-employee quote, or tell you straight if we cannot offer it yet.<br>3. No obligation until you approve the quote; the quote spells out the full price and payment schedule up front.</p>
+      </div>
+    </aside>
+    </div>
+  </div></section>
+
+  <!-- CERTIFICATIONS BUSINESSES ASK FOR -->
+  <section class="biz-certs" style="padding-bottom:0"><div class="wrap">
+    <div class="sec-head"><h2>Certifications your team can train for</h2><p>Pick from the catalog below, or name a different certification in the form and we will confirm whether we can staff it. Classes run 2 to 5 days depending on the certification, at your site or our DFW classroom.</p></div>
+    <div class="cert-chips"><span>AWS Cloud Practitioner</span><span>AWS AI Practitioner</span><span>CompTIA A+</span><span>CompTIA Network+</span><span>CompTIA Security+</span><span>Cisco CCNA</span><span>Microsoft AZ-900</span><span>Microsoft AI-900</span><span>ITIL 4 Foundation</span><span>AWS Solutions Architect Associate</span><span>Something else? Name it in the form</span></div>
+  </div></section>
+
+  <!-- SECONDARY: PUBLIC PILOT CLASS FOR INDIVIDUALS (not the main offer) -->
+  <div class="wrap hero" id="pilotStrip">
+    <div class="sec-head" style="margin-bottom:18px"><h2 style="font-size:clamp(22px,3vw,28px)">Also available: training on your own</h2><p>Not booking for a company? We also run one small public pilot class for individuals. It is separate from the employer program above: the business training on this page is our main service.</p></div>
+    <div class="hero-grid">
+      <div>
+        <span class="pill">For individuals · Public pilot class · Jan 23–24, 2027</span>
+        <h3 style="font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.01em;margin:14px 0 10px">Individual option: get AWS certified in one hands-on weekend.</h3>
+        <p style="font-size:16px;color:var(--muted);max-width:62ch;margin:0 0 16px">Our first public boot camp prepares individuals for the <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> exam, two full days of instructor-led teaching, hands-on labs, and practice exams, with your exam voucher included in the ticket. Employers booking for a team should use the business form above instead, this section is only for people signing up on their own.</p>
+        <ul class="hero-points">
+          <li>Sat–Sun, Jan 23–24, 2027 <span>Weekend format, no time off work</span></li>
+          <li>DFW classroom <span>Plano / Richardson or Irving corridor, exact venue announced Jan 9 (see how presale works)</span></li>
+          <li>15 seats max, on purpose <span>One instructor covers a lot in two days, so the class stays small: the instructor knows your name, your labs get real attention, and nobody gets lost in a crowd. When the 15 seats are gone, enrollment closes until the next class date</span></li>
+          <li>Exam voucher included <span>The $100 CLF-C02 exam fee is covered in your ticket</span></li>
+        </ul>
+        <div class="gift-note"><strong>Buying it as a Christmas gift?</strong> You can. Buy the seat on Eventbrite in the recipient's name (or yours, we transfer it free) and we'll send a gift-ready confirmation you can put under the tree. If the cohort doesn't run, the buyer gets a full refund, the gift never turns into store credit.</div>
+      </div>
+
+      <!-- TICKET -->
+      <aside class="ticket" id="reserve" aria-label="Reserve a seat">
+        <div class="ticket-head">
+          <div class="t1">Pilot Cohort · CLF-C02</div>
+          <div class="t2">AWS Cloud Practitioner Boot Camp</div>
+          <div class="mono" style="font-size:13.5px;margin-top:6px;color:#c6cad2">SAT JAN 23 – SUN JAN 24, 2027 · DFW, TX</div>
+        </div>
+        <div class="ticket-body">
+          <div class="price-row">
+            <span class="price" id="priceBig">$899</span>
+            <span class="was">$999</span>
+            <span class="save">Early bird, save $100</span>
+          </div>
+          <p class="due" id="dueLine">Pilot checkout: <strong>pay in full on Eventbrite</strong> · exam voucher included</p>
+
+          <div class="plan-detail" id="planDetail"><strong>Pilot tickets are pay-in-full only, through Eventbrite.</strong> A two-pay plan and Affirm are planned for future classes, they are <em>not</em> available at pilot checkout.</div>
+
+          <div class="qty-row">
+            <label for="qtyOut">Seats</label>
+            <div class="qty">
+              <button type="button" id="qtyMinus" aria-label="One fewer seat">−</button>
+              <output id="qtyOut">1</output>
+              <button type="button" id="qtyPlus" aria-label="One more seat">+</button>
+            </div>
+            <span style="font-size:13.5px;color:var(--muted)">Buying for a team? Pilot seats are pay-in-full on Eventbrite; ask about invoicing for a seat block in the form below, it's not confirmed until we reply.</span>
+          </div>
+
+          <label class="check"><input type="checkbox" id="giftToggle"> <span><strong>This is a gift.</strong> We'll address the confirmation to the recipient and keep the price off it.</span></label>
+
+          <ul class="inc">
+            <li>2 days of live, in-person instruction</li>
+            <li>A small class of 15 students at most, so the instructor knows your name and can help at your table</li>
+            <li>Hands-on labs, course materials &amp; practice exams, supplied by the instructor (planned format; instructor confirmed once the cohort is locked)</li>
+            <li>AWS Cloud Practitioner exam voucher ($100 value)</li>
+            <li>A personal exam-day plan before you leave Sunday</li>
+          </ul>
+
+          <div style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:0 0 14px"><strong>Taught by an assigned, certified instructor.</strong> This pilot class is taught by an assigned instructor who is certified in the subject being taught. The assigned instructor brings the labs and course materials for the weekend.</div>
+
+          <p style="font-size:14.5px;margin:0 0 14px"><strong>This first class is limited to 15 seats.</strong> When they are gone, enrollment closes until the next scheduled class.</p>
+
+          <a class="btn" href="https://www.eventbrite.com/e/aws-certified-cloud-practitioner-boot-camp-dallas-fort-worth-tickets-2005555335998" target="_blank" rel="noopener" id="reserveBtn">Get tickets on Eventbrite: $899</a>
+          <a class="btn secondary" href="#interest" id="giftBtn" style="display:none">Gift this boot camp: how it works</a>
+          <p class="fine">Tickets are live now on Eventbrite. Use the button above to get tickets on Eventbrite for the January 23 to 24, 2027 class. Ticket sales close <strong>Saturday, Jan 9, 2027</strong>. The class runs when 10 students are enrolled. If fewer than 10 students are enrolled by January 9, 2027, the class does not run and every buyer is refunded in full. No venue is booked and no money is spent until the class is confirmed. This is an independent exam prep course aligned to CLF-C02; it is not official AWS training.</p>
+          <p class="fine"><strong>No guarantees:</strong> this boot camp is exam preparation only. We do not guarantee that any student will pass the certification exam, and we do not guarantee any job, interview, or position. The demand and pay figures shown on this page are published market data about the field, not a promise about any individual's outcome.</p>
+        </div>
+      </aside>
+    </div>
+    <figure class="photo hero-photo">
+      <img src="assets/hero-classroom.jpg" alt="Adults learning on laptops in a bright classroom while an instructor teaches at a whiteboard at the front" loading="eager">
+      <figcaption><strong>What the weekend actually looks like:</strong> a small, in-person classroom, laptops open, an instructor in the room, and help at your table when a lab step doesn't click. No lecture hall, no webinar.</figcaption>
+    </figure>
+  </div>
+
+  <!-- EXPLORE HUB -->
+  <section class="explore-hub" style="padding-top:24px"><div class="wrap">
+    <div class="sec-head"><h2>Explore CertWorks DFW</h2><p>Everything else on the site, in one place: the pilot class for individuals, pricing, promotions, and the demand and pay research behind the certifications.</p></div>
+    <div class="grid3">
+      <a class="card" href="#pilot" style="text-decoration:none;color:var(--ink)"><h3>For Individuals: The AWS Pilot Class →</h3><p>The full pilot story for people signing up on their own: the instructor standard, what the two days cover, and how the presale works.</p></a>
+      <a class="card" href="#pricing" style="text-decoration:none;color:var(--ink)"><h3>Pricing &amp; Payment →</h3><p>How business quotes and payment work, plus the individual pilot seat price and what is included.</p></a>
+      <a class="card" href="#promotions" style="text-decoration:none;color:var(--ink)"><h3>Promotions →</h3><p>Referral Champion and the Top Student Award: the two pilot offers, explained in full with their rules.</p></a>
+      <a class="card" href="#careers" style="text-decoration:none;color:var(--ink)"><h3>Jobs &amp; Pay →</h3><p>The demand and pay research behind these certifications, with sources shown next to every figure.</p></a>
+      <a class="card" href="#interest" style="text-decoration:none;color:var(--ink)"><h3>Register Interest →</h3><p>The sign-up form for future cohorts, gifts, team seats, and business quotes.</p></a>
+      <a class="card" href="#teach" style="text-decoration:none;color:var(--ink)"><h3>Teach With Us →</h3><p>Certified and based in Dallas-Fort Worth? Apply to teach a class.</p></a>
+    </div>
+  </div></section>
+</main>
+
+<main id="pilotView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- FEATURED INSTRUCTOR (standard, not a named person yet) -->
+  <section id="instructor" style="padding-top:6px"><div class="wrap">
+    <div class="sec-head"><h2>Your instructor</h2><p>We haven't named the pilot instructor yet, and we won't put a face here until we have. What we can tell you now is the standard every instructor for this class is hired to. If a candidate doesn't meet it, they don't teach the class.</p></div>
+    <div class="instructor-grid">
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true">Photo<br>soon</div>
+        <h3>Instructor to be announced</h3>
+        <div class="role">Certified instructor · Dallas–Fort Worth local</div>
+        <p>This space will carry your instructor's name, photo, and background as soon as the hire is confirmed, so you know exactly who is teaching you before class weekend, not after you've paid and shown up.</p>
+        <div class="announce"><strong>When will you know?</strong> The named instructor is announced once the presale closes on <strong>January 9, 2027</strong>, the same day the cohort is confirmed and the venue is announced to ticket holders.</div>
+      </div>
+      <div class="card">
+        <span class="tag hot">The instructor standard for every class</span>
+        <ul class="std-list">
+          <li><strong>Certified in the subject being taught</strong><span>For the pilot, that means certified on the AWS Cloud Practitioner material they are teaching, they have passed the exam they are preparing you for.</span></li>
+          <li><strong>Real field experience</strong><span>They have done the work in the real world, not just passed a test, so the examples in class come from actual jobs, not only the textbook.</span></li>
+          <li><strong>Brings the full hands-on lab setup and all course materials</strong><span>Labs, equipment, slides, and practice materials are supplied by the instructor. You bring a laptop; the teaching setup comes with them.</span></li>
+          <li><strong>Small class, one-on-one help</strong><span>15 seats maximum, never more. The instructor circulates during labs and helps you one-on-one at your table when you get stuck.</span></li>
+          <li><strong>DFW local</strong><span>Based here in Dallas–Fort Worth, teaching in person, in the room with you, not flown in or beamed in on a screen.</span></li>
+        </ul>
+        <p style="font-size:14.5px;color:var(--muted);margin:14px 0 0">Are you a certified instructor in DFW? <a href="#teach"><strong>Teach With Us, apply to teach a class →</strong></a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- CLASS OVERVIEW -->
+  <section id="overview" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>What the two days cover, in plain language</h2><p>This is the whole AWS Cloud Practitioner course, explained the way we'd explain it to someone changing careers. No background in cloud or IT is assumed. If you use a computer at work, you can follow this class.</p></div>
+    <div class="overview-grid">
+      <div class="card"><h3><span class="num">PART 1</span>Cloud concepts</h3><p>What “the cloud” actually is, in everyday terms: instead of a company buying and running its own servers, it rents computing power from AWS and pays for what it uses. You'll learn why companies do this, the different kinds of cloud services, and how AWS is set up around the world, the basic ideas the rest of the exam builds on.</p></div>
+      <div class="card"><h3><span class="num">PART 2</span>Core AWS services</h3><p>The main building blocks, one at a time: computers in the cloud (compute), places to keep files and data (storage), databases, and the networking that connects it all. For each one you'll hear what it does, when a business would use it, and then try it yourself in a lab, so the names on the exam are things you've actually clicked on.</p></div>
+      <div class="card"><h3><span class="num">PART 3</span>Security &amp; compliance</h3><p>How AWS and its customers split responsibility for keeping things safe, what AWS secures, and what is on the customer. You'll cover accounts and passwords done properly, who is allowed to do what, and the rules and audits businesses have to follow. This is the part beginners most often under-study, so we give it real time.</p></div>
+      <div class="card"><h3><span class="num">PART 4</span>Billing &amp; pricing</h3><p>How AWS charges money: what you pay for, what affects the bill, how businesses keep cloud costs from surprising them, and the support plans AWS sells. Expect plain-English examples with real numbers, this section is a big share of the exam, and it's the part non-technical students often find most useful at work.</p></div>
+    </div>
+    <div class="included-row">
+      <div class="card"><span class="tag hot">In the room</span><h3>Hands-on labs</h3><p>Every topic is taught, then practiced. You configure and try the services yourself during class, with the instructor circulating to help, you are not just watching slides for two days.</p></div>
+      <div class="card"><span class="tag hot">Built in</span><h3>Practice exams</h3><p>Short quizzes through the weekend, then a full timed practice exam on Sunday afternoon. We review every missed question as a group, and you leave with a personal plan for what to study in the two weeks before your real exam.</p></div>
+      <div class="card"><span class="tag hot">Included</span><h3>Exam voucher, $100 value</h3><p>Your ticket includes the voucher that pays the $100 AWS Cloud Practitioner exam fee. There's no second charge to sit the exam: when you're ready, you book it at a test center or online and pay with the voucher.</p></div>
+    </div>
+  </div></section>
+
+  <!-- WHY THIS CERT -->
+  <div class="wrap">
+    <div class="dark-band">
+      <figure class="photo band-photo">
+        <img src="assets/cloud-datacenter.jpg" alt="Rows of illuminated servers inside a large cloud data center" loading="lazy">
+        <figcaption><strong>The cloud, in person.</strong> Cloud Practitioner teaches you what actually runs inside facilities like this, and how AWS charges for it.</figcaption>
+      </figure>
+      <div class="sec-head">
+        <h2>Why Cloud Practitioner first?</h2>
+        <p>It's the rare certification a beginner can honestly get exam-ready for in a weekend, and it opens the door to the cloud roles DFW employers keep adding across finance, logistics, aviation, and data centers.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>~32%</b><span>AWS's share of the global cloud market, the largest platform (Omdia, Q4 2025)</span></div>
+        <div class="stat"><b>20–30 hrs</b><span>Typical total study time for CLF-C02, realistic for beginners, unlike associate-level certs</span></div>
+        <div class="stat"><b>65 / 90 min</b><span>Exam format: 65 questions in 90 minutes, pass mark 700 of 1,000</span></div>
+        <div class="stat"><b>$100</b><span>Exam voucher cost, included in your ticket, so there's no surprise fee later</span></div>
+      </div>
+      <p style="font-size:14px;color:#b9bec7;margin:18px 0 0">Straight talk: employers more often <em>require</em> associate-level certs like AWS Solutions Architect, Cloud Practitioner is the on-ramp, not the destination. It's built for career changers, non-IT professionals at cloud-adopting companies, and anyone who needs cloud literacy that shows up on a résumé. AWS does not publish an official pass rate for this exam, and neither will we, anyone quoting you one is marketing.</p>
+    </div>
+  </div>
+
+  <!-- WEEKEND -->
+  <section id="weekend"><div class="wrap">
+    <div class="sec-head"><h2>The weekend</h2><p>Two days, 9 to 5, in a DFW classroom. The planned format has the hired certified instructor supplying the labs, materials, and equipment, the instructor and venue are confirmed after the Jan 9 presale close, before any class runs. No on-site testing, you book your exam with your voucher when you're ready.</p></div>
+    <div class="photo-duo">
+      <figure class="photo">
+        <img src="assets/hands-on-lab.jpg" alt="Students working hands-on with laptops and networking equipment during a lab session" loading="lazy">
+        <figcaption><strong>Hands-on labs, not just slides.</strong> You configure, click, and troubleshoot, with the instructor circulating while you work.</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="assets/instructor-help.jpg" alt="An instructor leaning in to help a student one-on-one at her laptop in a classroom" loading="lazy">
+        <figcaption><strong>Small cohort, real help.</strong> With 15 seats max, getting stuck means raising a hand, not waiting in a chat queue.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <div class="day">
+        <div class="when"><b>Saturday</b>JAN 23 · 9AM–5PM</div>
+        <div><h3>Cloud foundations &amp; core services</h3><p>What the cloud is and how AWS bills for it, then the core services the exam leans on, compute, storage, databases, and networking, each one taught, then practiced in a hands-on lab. Short practice quizzes through the day so you know where you stand.</p></div>
+      </div>
+      <div class="day">
+        <div class="when"><b>Sunday</b>JAN 24 · 9AM–5PM</div>
+        <div><h3>Security, pricing &amp; exam day</h3><p>Security and compliance, the shared-responsibility model, and AWS pricing and support plans, the sections beginners most often under-study. The afternoon is a full timed practice exam, a group review of every missed question, and your personal study-and-test plan for the following two weeks.</p></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3>Who this is for</h3><ul>
+        <li>Career changers who want a first, recognized cloud credential</li>
+        <li>Help-desk, support, and operations staff formalizing cloud knowledge</li>
+        <li>Sales, project, and business staff at companies moving to AWS</li>
+        <li>Anyone who studies better with a deadline, a room, and an instructor</li>
+      </ul></div>
+      <div class="card"><h3>Who should wait</h3><ul>
+        <li>Experienced cloud engineers, look at our planned Solutions Architect cohort instead</li>
+        <li>Anyone expecting to test the same weekend, testing is on your own schedule, by design</li>
+        <li>Security specialists, CompTIA Security+ is on our Coming Soon list</li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <!-- HOW PRESALE WORKS -->
+  <section style="padding-top:0"><div class="wrap">
+    <figure class="photo wide-photo">
+      <img src="assets/dallas-skyline.jpg" alt="Downtown Dallas skyline at golden hour, seen from above" loading="lazy">
+      <figcaption><strong>Right here in Dallas–Fort Worth.</strong> The classroom will be in the Plano / Richardson or Irving corridor, booked after the Jan 9 presale close and announced to ticket holders right away.</figcaption>
+    </figure>
+    <div class="sec-head" style="margin-top:22px"><h2>How the presale works, and why</h2><p>We sell the seats first and book the room second. That keeps the price at $899 instead of padding it for an empty classroom, and it means your money is only spent once the class is confirmed.</p></div>
+    <div class="steps">
+      <div class="step"><div class="d">NOW – JAN 9</div><h3>Buy your seat</h3><p>Pay in full at Eventbrite checkout. That is the only payment option for the pilot. Gift purchases welcome. Sales close Saturday, Jan 9, 2027. <a href="https://www.eventbrite.com/e/aws-certified-cloud-practitioner-boot-camp-dallas-fort-worth-tickets-2005555335998" target="_blank" rel="noopener"><strong>Get tickets on Eventbrite</strong></a></p></div>
+      <div class="step"><div class="d">JAN 9</div><h3>Go / no-go call</h3><p>The class runs when 10 students are enrolled, and it is confirmed the same day. If fewer than 10 students are enrolled by January 9, 2027, the class does not run and every buyer is refunded in full.</p></div>
+      <div class="step"><div class="d">JAN 9 – 22</div><h3>Venue locked &amp; prep sent</h3><p>We book the classroom in the Plano / Richardson or Irving corridor, announce the exact address, and send light pre-reading.</p></div>
+      <div class="step"><div class="d">JAN 23 – 24</div><h3>Class weekend</h3><p>Two days of teaching and labs. You leave with your voucher and an exam plan, most students test within 2–3 weeks.</p></div>
+    </div>
+  </div></section>
+
+</main>
+
+<main id="pricingView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- PRICING -->
+  <section id="pricing" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Pricing &amp; payment</h2><p><strong>For businesses, our main service:</strong> private training is priced per employee by custom quote, with no posted rates. Payment is split in two: <strong>50% is due when the class is reserved</strong>, which reserves your date and locks in your instructor, and <strong>the balance is due 7 days before the class starts</strong>. Exam vouchers are included once payment clears. <a href="#business"><strong>See training for your business →</strong></a></p><p style="margin-top:10px">For the individual pilot class, tickets are sold <strong>through Eventbrite only, pay in full at checkout</strong>. Compare the market: instructor-led Cloud Practitioner training nationally runs $695 for a single day up to $2,495, this is two days, in person, labs and voucher included. Pilot pricing ($899 early / $999 regular) follows the DFW demand research recommendation.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="tag hot">Pilot checkout</span><h3>Pay in full: Eventbrite</h3><p><strong style="color:var(--ink);font-size:22px">$899</strong> early bird · $999 regular</p><p>One payment at Eventbrite checkout and you are done. Early bird seats are the first seats sold for the cohort. Tickets are live now: <a href="https://www.eventbrite.com/e/aws-certified-cloud-practitioner-boot-camp-dallas-fort-worth-tickets-2005555335998" target="_blank" rel="noopener"><strong>Get tickets on Eventbrite</strong></a>.</p></div>
+      <div class="card"><span class="tag">Coming soon, future classes</span><h3>Two-pay plan</h3><p><strong style="color:var(--ink);font-size:22px">$449.50 × 2</strong></p><p><strong>Not available for the pilot.</strong> Planned for future classes: half when you book, half one week before class. We can offer it later because the venue and instructor aren't paid until after sales close, but pilot tickets are pay-in-full only.</p></div>
+      <div class="card"><span class="tag">Coming soon, future classes</span><h3>Affirm</h3><p><strong style="color:var(--ink);font-size:22px">Monthly payments</strong></p><p><strong>Not available for the pilot.</strong> Longer-term monthly payments at checkout are planned for future classes, subject to Affirm eligibility. For the pilot, it's pay in full on Eventbrite.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Sending your team? Book the class built for businesses</h3><p style="margin:0 0 10px">The better route for employers is our main service: <a href="#business"><strong>private, on-site training for your employees only</strong></a>, a dedicated class at your workplace with an instructor assigned to your team, priced per employee by custom quote from how many employees are training and which certification you choose. We don't post business rates.</p><p style="margin:0 0 10px"><strong style="color:var(--ink)">Business payment terms:</strong> 50% reserves your date and locks in your instructor, with the balance due 7 days before class; the full terms are spelled out on the <a href="#business"><strong>For Business page</strong></a> and in your quote.</p><p style="margin:0">Individuals can still buy pilot seats pay-in-full on Eventbrite, but a private class is the offer designed for companies training a team.</p></div>
+  </div></section>
+
+</main>
+
+<main id="businessView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- FOR SMALL BUSINESSES, PRIVATE / CUSTOM TRAINING -->
+  <section id="business" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>For Business: certification training for your team, our main service</h2><p>This is the service CertWorks DFW is built around: employer-sponsored certification training for your employees, delivered at your workplace. Don't send your people into a public cohort one seat at a time, book a dedicated class for your company instead.</p><p>A certified instructor comes to your site in Dallas–Fort Worth, trains your employees only, and tailors the class to your goals and schedule. There is no venue for you to rent. We don't post rates for businesses, tell us how many employees are training and which certification you want, and we'll send you a custom per-employee quote built from that.</p></div>
+
+    <div class="grid3">
+      <div class="card"><span class="tag hot">Your team only</span><h3>A cohort that's just your business</h3><p>Your employees train together, in a closed class with no outside students. That means the examples, pace, and lab time can focus on the tools and situations your team actually deals with at work.</p><ul><li>We assign an instructor to come to your site in Dallas–Fort Worth, no venue to rent</li><li>Or bring your team to our DFW classroom, if you prefer</li><li>Weekend or weekday scheduling built around your business hours</li><li>Scales with your team, classes are quoted per employee for groups of 10, 20, or more</li></ul></div>
+      <div class="card"><span class="tag hot">Instructor assigned</span><h3>We match the instructor to you</h3><p>We assign a certified instructor for the certification you choose, someone who has passed the exam and done the work in the field, to the same instructor standard as our public classes.</p><ul><li>Certified in the subject being taught</li><li>Brings the hands-on labs and course materials</li><li>Small-group, one-on-one help during labs, not a lecture to a crowd</li></ul></div>
+      <div class="card"><span class="tag hot">Your pick</span><h3>Choose the certification</h3><p>Start with AWS Cloud Practitioner, or ask about any certification on our Coming Soon list, Security+, Azure, CCNA, A+, Network+, and more. If your team needs a different certification, tell us in the form and we'll tell you honestly if we can staff it.</p><ul><li>Fundamentals for non-IT and mixed teams</li><li>Working-level certs for IT and support staff</li><li>Exam vouchers can be included in your quote</li></ul></div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3>How it works</h3>
+        <ol style="margin:8px 0 0;padding-left:20px">
+          <li style="margin-bottom:8px"><strong style="color:var(--ink)">Tell us about your team</strong>, use the certification request form below. Give us your name, work email, and company, tell us how many employees are training and the certification you want, including one that isn't on our list, and add your ideal timing in the notes. We check whether we can staff that certification and tell you straight whether we can offer it.</li>
+          <li style="margin-bottom:8px"><strong style="color:var(--ink)">We assign an instructor &amp; build your quote</strong>, we match a certified instructor to your subject and send a custom per-employee quote. No obligation until you approve it.</li>
+          <li style="margin-bottom:8px"><strong style="color:var(--ink)">Reserve your class with 50%</strong>, when you approve the quote, 50% is due to reserve the class. That payment reserves your date and locks in your instructor, and we set the dates, location (your site or our classroom), and class length with you.</li>
+          <li style="margin-bottom:8px"><strong style="color:var(--ink)">Balance due 7 days before class</strong>, the remaining balance is due 7 days before the class starts. Once payment clears, exam vouchers are included for every employee in the class.</li>
+          <li><strong style="color:var(--ink)">Your team trains &amp; tests</strong>, hands-on instruction and labs in class, then each person books their exam with their voucher when they're ready.</li>
+        </ol>
+      </div>
+      <div class="card"><h3>Custom quote, how your price is set</h3>
+        <p>We don't post business rates, because no two businesses need the same class. Your quote is built from what you tell us:</p>
+        <ul>
+          <li><strong style="color:var(--ink)">How many seats you need</strong>, how many people are training</li>
+          <li><strong style="color:var(--ink)">The certification</strong>, and the class length that certification needs; a 2-day fundamentals course prices differently from a multi-day working-level course</li>
+          <li><strong style="color:var(--ink)">Location</strong>, our DFW classroom, or an instructor coming to your site</li>
+          <li><strong style="color:var(--ink)">What's included</strong>, labs, materials, and exam vouchers, bundled or not</li>
+        </ul>
+        <p style="margin-top:10px">Send us those details and you'll get the full number up front, before you commit, and invoicing for businesses is available on private bookings, confirmed in your quote.</p>
+        <p style="margin-top:12px">Payment follows the steps in <strong style="color:var(--ink)">How it works</strong> on this page: 50% reserves your date and locks in your instructor, the balance is due 7 days before class, and exam vouchers are included once payment clears. No surprise charges and nothing else due at the door.</p>
+      </div>
+    </div>
+
+    <div class="hire-card">
+      <div class="hire-grid">
+        <div>
+          <span class="tag hire-tag">For businesses · Custom quote only</span>
+          <h3>No posted rates for businesses, get a custom quote</h3>
+          <p>Private training isn't priced off a list. Your quote depends on how many seats you need and which certification your team is training for, along with the class length and location, so we quote each business individually instead of posting a rate that wouldn't fit.</p>
+          <p>Send us your information, how many seats you need, and the certification you want, and we'll reply with a custom quote for your team. No obligation until you approve it.</p>
+          <button type="button" class="hire-btn">Request a custom quote →</button>
+          <p class="hire-mail">Prefer email? Write to <a href="mailto:certworksdfw@gmail.com">certworksdfw@gmail.com</a> with your company, how many seats you need, and the certification you're after.</p>
+        </div>
+        <div class="hire-tiers" aria-label="What we need to send your custom quote">
+          <div class="hire-tier"><div><div class="hire-tier-name">Your information</div><div class="hire-tier-note">Your name, work email, and company</div></div></div>
+          <div class="hire-tier"><div><div class="hire-tier-name">How many seats?</div><div class="hire-tier-note">How many people need training, an exact number or your best estimate</div></div></div>
+          <div class="hire-tier"><div><div class="hire-tier-name">Which certification?</div><div class="hire-tier-note">AWS Cloud Practitioner, Security+, Azure, CCNA, or another certification your team needs</div></div></div>
+          <div class="hire-tier"><div><div class="hire-tier-name">Then we send your quote</div><div class="hire-tier-note">We match a certified instructor to your team and price the class from your seats and certification</div></div></div>
+          <div class="hire-tier"><div><div class="hire-tier-name">50% to reserve</div><div class="hire-tier-note">Due when the class is reserved, it reserves your date and locks in your instructor</div></div></div>
+          <div class="hire-tier"><div><div class="hire-tier-name">Balance 7 days before</div><div class="hire-tier-note">The rest is due 7 days before the class starts; exam vouchers are included once payment clears</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-interest" style="margin-top:16px;margin-bottom:0"><strong>Run a business and want your own class?</strong> Use the request form below: tell us which certification your team needs, from our list, or one that isn't on it, and how many employees need it. We check whether we can staff that certification with a certified instructor and reply honestly: if we can offer it, you get an instructor match and a custom per-employee quote; if we can't, we'll tell you that straight.<br><a class="btn" href="#biz-request" style="display:inline-block;width:auto;margin-top:12px;padding:12px 18px;font-size:15px">Request a certification for your team →</a></div>
+
+    <form class="form-card" id="biz-request" style="margin-top:16px">
+      <h3 style="font-size:21px;margin-bottom:6px">Request a certification for your team</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 18px">Tell us which certification your employees need and how many people are training. We review every request against the instructors we can assign: if we can offer that certification, we reply with a custom per-employee quote; if we can't staff it yet, we tell you that honestly and suggest the closest option we can run. Submitting opens your email app with the request addressed to us, nothing is charged here.</p>
+      <div class="form-grid">
+        <div class="field"><label for="bName">Your name</label><input id="bName" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="bEmail">Work email</label><input id="bEmail" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="bCompany">Company</label><input id="bCompany" required autocomplete="organization" placeholder="Company name"></div>
+        <div class="field"><label for="bPhone">Phone (optional)</label><input id="bPhone" type="tel" autocomplete="tel" placeholder="Phone number, optional"></div>
+        <div class="field"><label for="bCert">Which certification does your team need?</label>
+          <select id="bCert" required>
+            <option>AWS Certified Cloud Practitioner</option>
+            <option>AWS AI Practitioner</option>
+            <option>CompTIA A+</option>
+            <option>CompTIA Network+</option>
+            <option>CompTIA Security+</option>
+            <option>Cisco CCNA</option>
+            <option>Microsoft Azure Fundamentals (AZ-900)</option>
+            <option>Microsoft AI Fundamentals (AI-900)</option>
+            <option>ITIL 4 Foundation</option>
+            <option>AWS Certified Solutions Architect Associate</option>
+            <option>Another certification, name it in the next field</option>
+            <option>Not sure yet, help us choose</option>
+          </select></div>
+        <div class="field"><label for="bCertOther">Certification not on the list? Name it here</label><input id="bCertOther" placeholder="e.g. Microsoft Azure Administrator (AZ-104), optional"></div>
+        <div class="field"><label for="bTeamSize">How many employees need training? (rough estimate)</label>
+          <select id="bTeamSize" required>
+            <option>Up to 10 employees</option>
+            <option>Up to 15 employees</option>
+            <option>Up to 20 employees</option>
+            <option>More than 20 employees</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="bTiming">When are you hoping to run the class?</label>
+          <select id="bTiming">
+            <option>As soon as possible</option>
+            <option>Within the next 1–3 months</option>
+            <option>3–6 months out</option>
+            <option>Just exploring for now</option>
+          </select></div>
+        <div class="field full"><label for="bNotes">Anything we should know? (optional)</label><textarea id="bNotes" rows="3" placeholder="The exact headcount if you know it, preferred dates, your site or our DFW classroom, and anything else about your team's experience level"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:18px">Send my certification request</button>
+      <p class="fine" id="bizStatus">We reply by email: either a custom per-employee quote for the certification you picked, or an honest note that we can't offer it yet. Business payment, when you book, is 50% due at reservation with the balance due 7 days before class.</p>
+    </form>
+  </div></section>
+
+</main>
+
+<main id="careersView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- STATISTICS: JOB DEMAND & PAY -->
+  <section id="careers" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>The careers behind the certifications, demand &amp; pay</h2><p>Why people chase these certifications: the jobs that ask for them. Every figure below is published market data from our DFW demand research (checked Nov 27, 2026), with its source shown next to it. These are current typical ranges for the roles, read the no-guarantee note under them before you count on any number.</p></div>
+
+    <h3 style="font-size:19px;margin-bottom:12px">Employer demand, CompTIA Security+, the most in-demand cert on our list</h3>
+    <div class="demand-grid">
+      <div class="card demand-card"><b>70,019</b><div class="what">U.S. job openings requesting Security+</div><p style="margin:0">The #2 certification of all those tracked, only CISSP, at 82,494 U.S. openings, ranks above it.</p><p class="src-line">Source: CyberSeek heat map (Jul 31, 2026), via <a href="https://www.secuspark.com/blog/is-comptia-security-plus-worth-it-2026" target="_blank" rel="noopener">SecuSpark</a></p></div>
+      <div class="card demand-card"><b>4,586</b><div class="what">Texas job openings requesting Security+</div><p style="margin:0">Statewide demand, driven by defense, finance, and healthcare employers who need staff cleared to a recognized security baseline.</p><p class="src-line">Source: CyberSeek heat map (Jul 31, 2026), via <a href="https://www.secuspark.com/blog/is-comptia-security-plus-worth-it-2026" target="_blank" rel="noopener">SecuSpark</a></p></div>
+      <div class="card demand-card"><b>1,756</b><div class="what">Dallas–Fort Worth–Arlington openings requesting Security+</div><p style="margin:0">Demand right here in the metro where our classes run, Fort Worth defense contractors, Plano finance campuses, and DFW healthcare systems.</p><p class="src-line">Source: CyberSeek heat map (Jul 31, 2026), via <a href="https://www.secuspark.com/blog/is-comptia-security-plus-worth-it-2026" target="_blank" rel="noopener">SecuSpark</a></p></div>
+    </div>
+
+    <h3 style="font-size:19px;margin-bottom:12px">Typical pay for the roles these certifications feed, Texas / DFW</h3>
+    <div class="pay-grid">
+      <div class="card pay-card"><h3>IT support</h3><span class="range">$45,000–$65,000</span><p>The entry point, help-desk and support roles that ask for A+ and foundational cloud certs like Cloud Practitioner.</p><p class="src-line">Source: <a href="https://www.infotechacademy.online/texas-it-job-market-2026-cities-salaries/" target="_blank" rel="noopener">Texas IT Job Market 2026 analysis</a> (DFW figures)</p></div>
+      <div class="card pay-card"><h3>Network admin</h3><span class="range">$68,000–$98,000</span><p>Networking roles that ask for Network+ and CCNA, a DFW strength, thanks to the Telecom Corridor and AT&amp;T's Dallas base.</p><p class="src-line">Source: <a href="https://www.infotechacademy.online/texas-it-job-market-2026-cities-salaries/" target="_blank" rel="noopener">Texas IT Job Market 2026 analysis</a> (DFW figures)</p></div>
+      <div class="card pay-card"><h3>Cyber analyst</h3><span class="range">$78,000–$115,000</span><p>Security analyst roles that ask for Security+. Entry SOC / security roles nationally run ~$60,000–$75,000, rising to $80,000–$110,000 at mid-level in Dallas / Houston.</p><p class="src-line">Source: <a href="https://www.infotechacademy.online/texas-it-job-market-2026-cities-salaries/" target="_blank" rel="noopener">Texas IT Job Market 2026 analysis</a> (Texas range); entry / mid-level figures per the DFW demand research, Nov 2026</p></div>
+      <div class="card pay-card"><h3>Azure admin</h3><span class="range">$85,000–$120,000</span><p>Azure Administrator (AZ-104) roles in DFW, where the enterprise Microsoft base is deep, Plano finance, Westlake, and the Dallas corporate campuses.</p><p class="src-line">Source: <a href="https://www.infotechacademy.online/texas-it-job-market-2026-cities-salaries/" target="_blank" rel="noopener">Texas IT Job Market 2026 analysis</a> (DFW figures)</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:12px">One figure we deliberately don't quote: you'll see “Cloud Practitioner salary ~$92,000” advertised elsewhere. Per the research, that describes cloud-adjacent <em>jobs held by</em> people who hold the cert, not a wage the certification alone commands. Cloud Practitioner is the on-ramp to the roles above, not the destination.</p>
+
+    <h3 style="font-size:19px;margin:22px 0 12px">Why AWS first, cloud market share</h3>
+    <div class="share-row">
+      <span class="share-chip"><b>AWS ~32%</b> of the global cloud market, the largest platform</span>
+      <span class="share-chip"><b>Azure ~22–23%</b></span>
+      <span class="share-chip"><b>Google Cloud ~11–12%</b></span>
+      <span class="share-chip">AWS appears in <b>~52%</b> of cloud job postings</span>
+    </div>
+    <p class="src-line">Sources: market share, Omdia (Q4 2025), via <a href="https://sqmagazine.co.uk/aws-vs-azure-vs-google-cloud-statistics/" target="_blank" rel="noopener">SQ Magazine</a> · posting share, PlanetCert compilation, via the DFW demand research (Nov 2026)</p>
+
+    <div class="noguarantee">
+      <h3>No guarantees, please read this plainly</h3>
+      <p>This boot camp is <strong>exam preparation only</strong>. We do <strong>not</strong> guarantee that any student will pass the certification exam, and we do <strong>not</strong> guarantee any job, interview, or position. The demand and pay figures shown on this page are published market data about the field, they are not a promise about any individual's outcome.</p>
+    </div>
+  </div></section>
+
+</main>
+
+<main id="homeMore">
+
+  <!-- CERTIFICATIONS COMING SOON -->
+  <section id="next" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>More certifications for your team</h2><p>These certifications are available to discuss for private, on-site training for your employees: tell us in the business form above which one your team needs and we will confirm whether we can staff it and quote it per employee. For individuals, these also form our coming soon list of public cohorts, none of them is scheduled as a public class yet and we are not posting public dates or prices for them. Six are beginner, entry level certifications; AWS Certified Solutions Architect Associate is the next step up in cloud.</p></div>
+
+    <div class="how-interest"><strong>Booking for a business?</strong> Use the <a href="#home-quote"><strong>request form at the top of this page</strong></a> and name the certification and a rough headcount. <strong>Learning on your own?</strong> Open a course page below and join the interest list for that certification; joining costs nothing and is not a ticket or a booking.</div>
+
+    <div class="cert-grid">
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>CompTIA A+</h3>
+        <p class="demand">Field: IT support and hardware. The starting point employers name for Dallas-Fort Worth help desk and IT support hiring.</p>
+        <a class="course-link" href="#cert-aplus">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>CompTIA Network+</h3>
+        <p class="demand">Field: networking. A baseline certification for help desk, support, and networking hiring across Dallas-Fort Worth, with strong demand from the Telecom Corridor.</p>
+        <a class="course-link" href="#cert-network">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>Cisco CCNA</h3>
+        <p class="demand">Field: networking. The first step on the Cisco path, and it shows up in Dallas-Fort Worth networking postings more than anywhere else in Texas, helped by AT&amp;T's Dallas base and Richardson's Telecom Corridor.</p>
+        <a class="course-link" href="#cert-ccna">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>CompTIA Security+</h3>
+        <p class="demand">Field: cybersecurity. The strongest raw demand we found in Dallas-Fort Worth, with 1,756 openings in the Dallas-Fort Worth-Arlington area requesting it (CyberSeek, July 31, 2026).</p>
+        <a class="course-link" href="#cert-security">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>Microsoft Azure Fundamentals (AZ-900)</h3>
+        <p class="demand">Field: cloud. The beginner cloud certification for Microsoft Azure, in a metro where the enterprise Microsoft base runs deep, from Plano finance campuses to the Dallas corporate corridor.</p>
+        <a class="course-link" href="#cert-az900">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Beginner friendly</span></div>
+        <h3>ITIL 4 Foundation</h3>
+        <p class="demand">Field: IT service basics. The common language for IT service management that many Dallas-Fort Worth employers and service teams work to.</p>
+        <a class="course-link" href="#cert-itil">See the course page →</a>
+      </article>
+
+      <article class="card cert-card">
+        <div class="cert-top"><span class="tag soon">Coming soon</span><span class="voucher">Next step after the pilot</span></div>
+        <h3>AWS Certified Solutions Architect Associate</h3>
+        <p class="demand">Field: cloud architecture. The associate level step after Cloud Practitioner, and a certification Dallas-Fort Worth employers regularly ask for in cloud roles.</p>
+        <a class="course-link" href="#cert-saa">See the course page →</a>
+      </article>
+    </div>
+
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px">A plain note on timing and level: six of the certifications above are beginner or foundation level starting points for their fields, and AWS Solutions Architect Associate is the next step up for pilot graduates. These classes run after the pilot, with interest deciding the order. Joining the list for a certification does not hold a seat and does not commit you to anything. It just tells us what Dallas-Fort Worth wants next, and makes sure you hear first when that class is announced. Do not see the certification you want? Open any course page and name it in the notes on its interest form, and we will count that too.</p>
+  </div></section>
+
+</main>
+
+<main id="promoView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- PROMOTIONS -->
+  <section id="promotions" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Promotions</h2><p>Two offers tied to the January pilot class. One is for anyone who helps spread the word, the other is for students in the room. Both are explained in full here so there are no surprises.</p></div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag hot">Open to everyone</span>
+        <h3>Referral Champion: Send us the most students, win a free seat.</h3>
+        <p>Know people who should be in this class? Send them to the Eventbrite listing to get tickets, and tell them to add your name in the "Who referred you?" field when they buy on Eventbrite or register interest using the form below. Tickets and referrals for this promotion both run through the Eventbrite listing.</p>
+        <p>The person whose name appears most often in that field on ticket purchases and interest registrations by <strong style="color:var(--ink)">January 9, 2027</strong> wins one free seat in the AWS Certified Cloud Practitioner class on <strong style="color:var(--ink)">January 23-24, 2027</strong>, exam voucher included. That is an <strong style="color:var(--ink)">$899 value</strong>.</p>
+        <ul>
+          <li>If the winner already bought a ticket, their ticket is refunded instead of taking a second seat</li>
+          <li>Referring is free and no purchase is needed to take part</li>
+          <li>We count the name exactly as it is entered in the referral field, so use the same name every time</li>
+        </ul>
+        <p style="margin-top:12px"><a href="https://www.eventbrite.com/e/aws-certified-cloud-practitioner-boot-camp-dallas-fort-worth-tickets-2005555335998" target="_blank" rel="noopener"><strong>Get tickets on Eventbrite</strong></a> · <a href="#interest"><strong>Add a referral or register interest in the form below</strong></a></p>
+      </div>
+      <div class="card">
+        <span class="tag hot">For enrolled students</span>
+        <h3>Top Student Award: Top of the class earns $500.</h3>
+        <p>This one is for students only, and it is based on results in the room, not on chance.</p>
+        <p>The enrolled student with the <strong style="color:var(--ink)">highest score on the final practice exam</strong> in the January class wins a <strong style="color:var(--ink)">$500 gift card</strong>.</p>
+        <ul>
+          <li>Open to every student enrolled in the January 23-24, 2027 class</li>
+          <li>Based on the final practice exam taken during class on Sunday</li>
+          <li>The winner receives a $500 gift card</li>
+        </ul>
+        <p style="margin-top:12px">It is a reason to take the practice exam seriously, and a head start on your next certification.</p>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px">Referral Champion entries are counted from Eventbrite ticket purchases and interest registrations received by January 9, 2027. The Top Student Award is based solely on the final practice exam score in the January class. Neither promotion changes the exam preparation nature of the class.</p>
+  </div></section>
+
+</main>
+
+<main id="interestView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- INTEREST FORM -->
+  <section id="interest" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Book business training, reserve a seat, or register interest</h2><p>Most people start here with a business booking, our main service. For businesses we reply with a custom quote for a private, on-site class: we don't post business rates, so just give us your information, how many employees are training, and which certification you want, and we'll price it per employee from that and match an instructor to your team. Individuals: pilot tickets are live on Eventbrite, so you can get tickets there directly using the button on the home page. <strong>Coming here from the business section?</strong> Your request should already be selected below. Just add your name and email. Looking for a Coming Soon course instead? Each course page has its own short interest form, already set to that certification. This form opens an email. Nothing is charged here.</p></div>
+    <div class="form-layout">
+    <form class="form-card" id="interestForm">
+      <div class="form-grid">
+        <div class="field"><label for="fName">Your name</label><input id="fName" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="fIntent">I'm here to…</label>
+          <select id="fIntent">
+            <option value="business">Private training for my business, custom quote</option>
+            <option value="reserve">Reserve a seat, Jan 23–24 pilot</option>
+            <option value="gift">Buy it as a gift</option>
+            <option value="team">Buy seats for my team (invoice)</option>
+            <option value="interest">Register interest in a future cohort</option>
+          </select></div>
+        <div class="field"><label for="fPlan">Payment</label>
+          <select id="fPlan">
+            <option value="Pay in full on Eventbrite ($899 early bird)">Pay in full on Eventbrite, $899 early bird (pilot)</option>
+            <option value="Interested in two-pay for a future class">Two-pay, future classes only, notify me</option>
+            <option value="Interested in Affirm for a future class">Affirm, future classes only, notify me</option>
+            <option value="Asking about employer invoicing">Employer invoicing, asking what's possible</option>
+            <option value="Custom quote for private business training">Private business training, send me a custom quote</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="fCohort">Certification / cohort</label>
+          <select id="fCohort">
+            <option>AWS Cloud Practitioner, Jan 23–24, 2027</option>
+            <option>CompTIA A+, future cohort</option>
+            <option>CompTIA Network+, future cohort</option>
+            <option>Cisco CCNA, future cohort</option>
+            <option>CompTIA Security+, future cohort</option>
+            <option>Microsoft AZ-900, future cohort</option>
+            <option>ITIL 4 Foundation, future cohort</option>
+            <option>AWS Solutions Architect Associate, future cohort</option>
+            <option>Private / custom training for my business</option>
+            <option>Something else, tell us in notes</option>
+          </select></div>
+        <div class="field"><label for="fGiftName">Gift recipient (if gifting)</label><input id="fGiftName" placeholder="Recipient's name, optional"></div>
+        <div class="field"><label for="fCompany">Company (if booking for a business)</label><input id="fCompany" autocomplete="organization" placeholder="Company name, optional"></div>
+        <div class="field"><label for="fTeamSize">How many seats do you need? (business quotes)</label>
+          <select id="fTeamSize">
+            <option>Not a business booking</option>
+            <option>1–5 seats</option>
+            <option>6–10 seats</option>
+            <option>11–15 seats</option>
+            <option>16–25 seats</option>
+            <option>More than 25 seats, exact number in notes</option>
+          </select></div>
+        <div class="field"><label for="fReferredBy">Who referred you? (optional)</label><input id="fReferredBy" placeholder="Name of the person who sent you, if anyone" autocomplete="off"></div>
+        <div class="field full"><label for="fNotes">Anything we should know? (optional)</label><textarea id="fNotes" rows="3" placeholder="For businesses: the exact number of seats if you know it, the certification you want, preferred dates, and your site or our classroom. Otherwise: accessibility needs, the cert you wish we'd run…"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:18px">Send my request</button>
+      <p class="fine" id="formStatus">Submitting opens your email app with the request addressed to us, a one-time message, not a mailing-list signup. Prefer not to email? The same request can be copied as text after you submit.</p>
+    </form>
+    <aside class="form-side">
+      <figure class="photo">
+        <img src="assets/exam-study.jpg" alt="A student studying with a textbook, notebook, and laptop while preparing for an exam" loading="lazy">
+        <figcaption><strong>After Sunday, you have a plan.</strong> You leave with your voucher and a personal study-and-test plan for the next two weeks.</figcaption>
+      </figure>
+      <div class="form-side-note">
+        <h3>Gifting this?</h3>
+        <p>Pick “Buy it as a gift” on the left, add the recipient's name, and we'll send a gift-ready confirmation with no price on it. If the cohort doesn't run, you, the buyer, get a full refund.</p>
+      </div>
+    </aside>
+    </div>
+  </div></section>
+
+</main>
+
+<main id="faqView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Questions</h2></div>
+    <details><summary>Where exactly is the class?</summary><p>In a training classroom in the Plano / Richardson or Irving corridor, central to the Telecom Corridor, the Plano finance campuses, and the AWS User Group DFW audience. The exact venue is booked after the Jan 9 presale close (that's how the price stays low) and announced to ticket holders immediately. The class runs when 10 students are enrolled. If fewer than 10 students are enrolled by January 9, 2027, the class does not run and everyone is refunded in full.</p></details>
+    <details><summary>Do I take the exam at the boot camp?</summary><p>No. Testing is on your own schedule afterward, using the voucher included in your ticket. The exam is 65 questions in 90 minutes with a pass mark of 700/1,000, and most students book it within two to three weeks while the material is fresh.</p></details>
+    <details><summary>I'm a complete beginner. Is this really for me?</summary><p>Yes, Cloud Practitioner is the beginner on-ramp, with a typical total study time of 20–30 hours. The weekend covers the taught portion with labs; your Sunday exam plan covers the rest. Certifications like Security+ or Solutions Architect are different: they assume experience, which is why they're separate, screened cohorts.</p></details>
+    <details><summary>Can I split the payment or use Affirm?</summary><p>Not for the pilot, pilot tickets are pay in full at Eventbrite checkout. A two-pay plan (half at booking, half a week before class) and Affirm monthly payments are planned for future classes; register interest below and we'll notify you when they launch.</p></details>
+    <details><summary>Can my business book a private class just for our team?</summary><p>Yes, that's our main service. Pick “Private training for my business” in the form and tell us your company, how many employees are training, the certification you want, and your timing. We assign a certified instructor to your team and teach at your site in Dallas–Fort Worth (or our DFW classroom), scheduled around your business. Your class is for your employees only. To reserve, 50% is due when the class is booked and the balance is due 7 days before it starts.</p></details>
+    <details><summary>How much does private business training cost?</summary><p>We don't post rates for businesses, every private class is priced per employee by custom quote. Tell us how many employees are training and which certification you want, and your quote is built from that, plus the class length, the location, and whether labs, materials, and exam vouchers are bundled in. You get the full number up front before you commit, and business invoicing is confirmed in the quote.</p></details>
+    <details><summary>How does payment work for a private business class?</summary><p>Two steps. First, 50% of your quote is due when the class is reserved, that payment reserves your date and locks in your instructor. Second, the remaining balance is due 7 days before the class starts. Exam vouchers are included once payment clears, so every employee in the class has their voucher as part of the booking.</p></details>
+    <details><summary>How does gifting work?</summary><p>Buy the seat, tell us the recipient's name, and the confirmation and gift-ready note go out without the price on them. Seats transfer free once, any time before Jan 9. If the cohort is cancelled, the refund goes to the buyer.</p></details>
+    <details><summary>Is this official AWS training?</summary><p>No, and that's deliberate honesty, not a gap. Only AWS Training Partners may deliver official AWS curriculum. This is an independent exam-prep course aligned to the CLF-C02 exam objectives, taught by a certified instructor with their own labs and materials. AWS and AWS Certified Cloud Practitioner are trademarks of Amazon.com, Inc. or its affiliates.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>Full refund any time before the Jan 9 go/no-go call, for any reason. After the cohort is confirmed, your seat transfers free to a future cohort or another person; cash refunds after Jan 9 are at our discretion except where the class itself is cancelled, then it's automatic and in full.</p></details>
+  </div></section>
+
+</main>
+
+<main id="contactView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- CONTACT US -->
+  <section id="contact" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Contact Us</h2><p>Have a question about taking a class, training for your business, or teaching with us? Send us a message using the form below and we will reply by email. You can also write to us directly at <a href="mailto:certworksdfw@gmail.com">certworksdfw@gmail.com</a>.</p></div>
+    <div class="form-layout">
+    <form class="form-card" id="contactForm">
+      <div class="form-grid">
+        <div class="field"><label for="cName">Your name</label><input id="cName" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="cPhone">Phone (optional)</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="Phone number, optional"></div>
+        <div class="field"><label for="cTopic">Topic</label>
+          <select id="cTopic" required>
+            <option value="I want to take a class">I want to take a class</option>
+            <option value="Training for my business">Training for my business</option>
+            <option value="I want to teach a class">I want to teach a class</option>
+            <option value="Something else">Something else</option>
+          </select></div>
+        <div class="field full"><label for="cMessage">Message</label><textarea id="cMessage" rows="5" required placeholder="Tell us what you need, which class you are asking about, or any questions you have"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:18px">Send message</button>
+      <p class="fine" id="contactStatus">Submitting opens your email app with your message addressed to certworksdfw@gmail.com. Just press send there and we will reply to the email address you provided.</p>
+    </form>
+    <aside class="form-side">
+      <div class="form-side-note" style="margin-top:0">
+        <h3>What happens next</h3>
+        <p>We read every message and reply by email. Picking the right topic above helps us get your message to the right place faster, whether you are asking about the pilot class, business training, or teaching.</p>
+      </div>
+      <div class="form-side-note">
+        <h3>Looking for something specific?</h3>
+        <p style="margin-bottom:8px">Pilot tickets are on Eventbrite, and the interest form covers future cohorts, gifts, and team seats.</p>
+        <p style="margin:0"><a href="#interest"><strong>Register interest</strong></a> · <a href="#faq"><strong>Read the FAQ</strong></a> · <a href="#business"><strong>Training for business</strong></a></p>
+      </div>
+    </aside>
+    </div>
+  </div></section>
+
+</main>
+
+<main id="promoChannelsView" hidden>
+  <div class="wrap" style="padding-top:28px"><a class="back-link" href="#home">← Back to home</a></div>
+
+  <!-- PROMOTION CHANNELS (saved) -->
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Where you'll see this promoted</h2><p>Saved launch channels for this business, light, mostly-free promotion first, to test real interest before any ad spend.</p></div>
+    <div class="promo-list">
+      <div class="promo"><h3>Eventbrite</h3><p>Ticket sales run through the live Eventbrite listing for the pilot class. <a href="https://www.eventbrite.com/e/aws-certified-cloud-practitioner-boot-camp-dallas-fort-worth-tickets-2005555335998" target="_blank" rel="noopener"><strong>Get tickets on Eventbrite</strong></a></p></div>
+      <div class="promo"><h3>AWS User Group DFW</h3><p>The local AWS meetup community, 5,951 Meetup members (per the Nov 2026 research, via <a href="https://www.meetup.com/aws-dallas/" target="_blank" rel="noopener">meetup.com/aws-dallas</a>), meeting monthly around Frisco, Plano, and Dallas. Our single best local room for both students and instructors.</p></div>
+      <div class="promo"><h3>LinkedIn &amp; Facebook DFW tech groups</h3><p>Career-changer and IT-community groups across the metro, plus Dallas Innovates for the local startup and training audience.</p></div>
+      <div class="promo"><h3>Reddit</h3><p>AWS certification and career-change communities, posted as a local in-person option, not an ad blast.</p></div>
+      <div class="promo"><h3>Layer One &amp; RISE contacts</h3><p>Existing DFW business relationships for employer seat blocks and team gifts.</p></div>
+      <div class="promo"><h3>Veteran transition networks</h3><p>DFW's defense and veteran community, especially relevant when the Security+ cohort opens.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<!-- COURSE PAGE: CompTIA A+ -->
+<main id="certAplusView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>CompTIA A+ Boot Camp</h2>
+      <p>Field: IT support and hardware. The starting point employers name for Dallas-Fort Worth help desk and IT support hiring.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">A first certification for IT support. It covers hardware, operating systems, troubleshooting, and day to day support work across two exams. Best for beginners and career changers getting into IT.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>The parts inside a computer, laptop, printer, and phone, and how to install, set up, and replace them</li>
+        <li>Installing and using Windows, macOS, and Linux, and fixing the problems beginners meet most often</li>
+        <li>A calm, step by step way to troubleshoot: what to check first, how to narrow a problem down, and how to confirm the fix</li>
+        <li>Everyday networking and security for support work: connecting devices, setting up user accounts, and keeping machines protected</li>
+        <li>The support desk itself: helping users well, writing up fixes clearly, and knowing when to pass a problem up</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>5 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="CompTIA A+, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="aplusName">Your name</label><input id="aplusName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="aplusEmail">Email</label><input id="aplusEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="aplusNotes">Anything we should know? (optional)</label><textarea id="aplusNotes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: CompTIA Network+ -->
+<main id="certNetworkView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>CompTIA Network+ Boot Camp</h2>
+      <p>Field: networking. A baseline certification for help desk, support, and networking hiring across Dallas-Fort Worth, with strong demand from the Telecom Corridor.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">A first certification for networking. It covers how networks are built, connected, secured, and troubleshot. Best for support and IT staff who want a beginner friendly networking foundation.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>How networks move information, explained plainly: cables, Wi-Fi, switches, and routers</li>
+        <li>IP addresses and the behind the scenes services every network relies on, like DNS and DHCP</li>
+        <li>Building and configuring a small network step by step, then checking that it actually works</li>
+        <li>Keeping a network safe: firewalls, sign-in controls, and the common attacks to watch for</li>
+        <li>Troubleshooting connections methodically, so a network problem becomes a process instead of a guess</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>4 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="CompTIA Network+, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="networkName">Your name</label><input id="networkName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="networkEmail">Email</label><input id="networkEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="networkNotes">Anything we should know? (optional)</label><textarea id="networkNotes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: Cisco CCNA -->
+<main id="certCcnaView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>Cisco CCNA Boot Camp</h2>
+      <p>Field: networking. The first step on the Cisco path, and it shows up in Dallas-Fort Worth networking postings more than anywhere else in Texas, helped by AT&amp;T's Dallas base and Richardson's Telecom Corridor.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">An entry level networking certification for people starting out with Cisco networks. Best as a first Cisco step for IT staff who want to move toward network support and network administrator work.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>How Cisco networks are put together: switches, routers, and how devices find each other</li>
+        <li>Configuring Cisco equipment from the command line, with guided hands-on practice</li>
+        <li>Routing and switching in practice: VLANs, IP addressing, and getting traffic where it needs to go</li>
+        <li>The everyday network services and security basics: access lists, device passwords, and protecting the network</li>
+        <li>Working through realistic fault scenarios, the kind the exam and the job both present</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>5 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="Cisco CCNA, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="ccnaName">Your name</label><input id="ccnaName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="ccnaEmail">Email</label><input id="ccnaEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="ccnaNotes">Anything we should know? (optional)</label><textarea id="ccnaNotes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: CompTIA Security+ -->
+<main id="certSecurityView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>CompTIA Security+ Boot Camp</h2>
+      <p>Field: cybersecurity. The strongest raw demand we found in Dallas-Fort Worth, with 1,756 openings in the Dallas-Fort Worth-Arlington area requesting it (CyberSeek, July 31, 2026).</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">The entry point into security and a first security certification for people starting out in the field. It is driven by defense, finance, and healthcare employers who need staff cleared to a recognized security baseline.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>The core security ideas in plain language: the main threats and attacks, and the defenses that stop them</li>
+        <li>Protecting accounts and access: strong passwords, multi-factor sign-in, and controlling who can do what</li>
+        <li>Securing networks and devices: firewalls, encryption, and safe day to day settings</li>
+        <li>Spotting trouble and responding to incidents: what to do first when something looks wrong</li>
+        <li>Risk and compliance basics: how businesses weigh security risk and the audits they have to pass</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>4 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="CompTIA Security+, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="securityName">Your name</label><input id="securityName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="securityEmail">Email</label><input id="securityEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="securityNotes">Anything we should know? (optional)</label><textarea id="securityNotes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: Microsoft Azure Fundamentals (AZ-900) -->
+<main id="certAz900View" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>Microsoft Azure Fundamentals (AZ-900) Boot Camp</h2>
+      <p>Field: cloud. The beginner cloud certification for Microsoft Azure, in a metro where the enterprise Microsoft base runs deep, from Plano finance campuses to the Dallas corporate corridor.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">A first certification for cloud on the Microsoft side, and the natural beginner companion to our AWS Cloud Practitioner pilot. Best for beginners who want cloud basics without starting at an administrator level exam.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>What cloud computing is and why companies move to Microsoft Azure, in everyday terms</li>
+        <li>The main Azure services one at a time: computing, storage, databases, and networking</li>
+        <li>Security and identity in Azure: accounts, sign-in protection, and who is allowed to access what</li>
+        <li>How Azure charges money: what you pay for, and the tools businesses use to keep the bill under control</li>
+        <li>Monitoring and rules: keeping services healthy and meeting the compliance requirements businesses follow</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>3 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="Microsoft AZ-900, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="az900Name">Your name</label><input id="az900Name" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="az900Email">Email</label><input id="az900Email" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="az900Notes">Anything we should know? (optional)</label><textarea id="az900Notes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: ITIL 4 Foundation -->
+<main id="certItilView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Beginner friendly</span>
+      <h2>ITIL 4 Foundation Boot Camp</h2>
+      <p>Field: IT service basics. The common language for IT service management that many Dallas-Fort Worth employers and service teams work to.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">A foundation level starting point that covers how IT services are planned, delivered, and improved. Best for beginners in IT service, service desk staff, and teams an employer wants to start on the same footing.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>What IT service management is, and the shared plain language ITIL gives every IT team</li>
+        <li>The service value system: how IT work turns into real value for the business</li>
+        <li>The four dimensions behind every service: people, processes, technology, and partners</li>
+        <li>The practices you will meet at work, including handling incidents, problems, and changes</li>
+        <li>Continual improvement: how services get measured and steadily made better</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>3 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="ITIL 4 Foundation, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="itilName">Your name</label><input id="itilName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="itilEmail">Email</label><input id="itilEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="itilNotes">Anything we should know? (optional)</label><textarea id="itilNotes" class="cf-notes" rows="3" placeholder="Your experience level, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- COURSE PAGE: AWS Certified Solutions Architect Associate -->
+<main id="certSaaView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:32px;padding-bottom:44px">
+    <a class="back-link" href="#next">← Back to Coming Soon courses</a>
+    <div class="cert-page-head">
+      <span class="tag soon">Coming soon</span> <span class="tag">Next step after the pilot</span>
+      <h2>AWS Certified Solutions Architect Associate Boot Camp</h2>
+      <p>Field: cloud architecture. The associate level step after Cloud Practitioner, and a certification Dallas-Fort Worth employers regularly ask for in cloud roles.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="margin-top:0">This is the follow-on to our AWS Certified Cloud Practitioner pilot: the associate level certification for people who have the fundamentals down and want to design real solutions on AWS. It is not a beginner certification, and we recommend the pilot, or equivalent experience, first.</p>
+      <h3>What you'll learn</h3>
+      <ul class="std-list">
+        <li>Designing cloud setups that keep working when parts fail, without overspending</li>
+        <li>Choosing the right AWS services for storage, databases, computing, and networking, and knowing why</li>
+        <li>Securing an AWS environment: accounts, permissions, and protecting data</li>
+        <li>Keeping costs under control: picking the right pricing options and spotting waste</li>
+        <li>Working through architecture scenarios the way the exam presents them, and defending your choices</li>
+      </ul>
+      <p class="len-line">Typical length when this class runs: <b>4 days</b>, in person, in a small DFW class, taught by an assigned, certified instructor.</p>
+      <p style="margin-bottom:0">This class is coming soon only. It is not scheduled yet and cannot be booked yet, and no date or price has been set for it. The form below is how you raise your hand for it.</p>
+    </div>
+    <form class="form-card cert-form" data-cohort="AWS Solutions Architect Associate, future cohort">
+      <h3 style="font-size:20px;margin-bottom:6px">Register your interest in this course</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 16px">Joining the list costs nothing and is not a ticket, a reservation, or a booking. It tells us you want this class, and you hear first when it is announced.</p>
+      <div class="form-grid">
+        <div class="field"><label for="saaName">Your name</label><input id="saaName" class="cf-name" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="saaEmail">Email</label><input id="saaEmail" class="cf-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field full"><label for="saaNotes">Anything we should know? (optional)</label><textarea id="saaNotes" class="cf-notes" rows="3" placeholder="Your AWS experience so far, your timing, or the certification you wish we would run"></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px">Send my interest</button>
+      <p class="fine cf-status">Submitting opens your email app with your interest filled in. Nothing is charged here.</p>
+    </form>
+  </div>
+</main>
+
+<!-- TEACH WITH US, INSTRUCTOR SIGN-UP VIEW -->
+<main id="teachView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
+    <a class="back-link" href="#home">← Back to home</a>
+    <div class="sec-head" style="max-width:760px">
+      <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Teach With Us</h2>
+      <p>We run small, in-person certification boot camps in Dallas–Fort Worth and we hire certified local instructors to teach them. If you hold the certification, have done the work in the field, and can run a hands-on class, we'd like to hear from you.</p>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card"><h3>What teaching with us looks like</h3><ul>
+        <li><strong>Weekend classes in DFW</strong>, Saturday–Sunday cohorts in the Plano / Richardson or Irving corridor</li>
+        <li><strong>Small classes</strong>, 15 students maximum, so you can actually help people one-on-one during labs</li>
+        <li><strong>You bring the teaching setup</strong>, the full hands-on lab setup and all course materials are supplied by the instructor</li>
+        <li><strong>More subjects coming</strong>, the pilot is AWS Cloud Practitioner, with further certifications (Security+, Azure, and others on our Coming Soon list) opening after it</li>
+      </ul></div>
+      <div class="card"><h3>Pay</h3>
+        <p>Classes are paid as a <strong style="color:var(--ink)">flat per-class fee</strong>. We don't publish a rate here, pay details are discussed directly with qualified instructors once we know your subject, experience, and what you provide.</p>
+        <p>That's why the application below asks for <strong style="color:var(--ink)">your rate expectations</strong>: tell us what you charge, per day or per class, so we can see your number up front and have a straight conversation about it.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px"><h3>Who we're looking for</h3><p style="margin:0">Instructors who are certified in the subject they teach, have real field experience behind the certification, are based in the Dallas–Fort Worth area (or can be here in person for class weekends), and can supply their own labs and course materials. For the pilot, the named instructor is confirmed once the presale closes on January 9, 2027.</p></div>
+
+    <form class="form-card" id="teachForm">
+      <h3 style="font-size:21px;margin-bottom:6px">Instructor application</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 18px">Submitting opens your email app with the application filled in, a one-time message to us, not a signup list. Nothing is stored on this page.</p>
+      <div class="form-grid">
+        <div class="field"><label for="tName">Your name</label><input id="tName" required autocomplete="name" placeholder="Full name"></div>
+        <div class="field"><label for="tEmail">Email</label><input id="tEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="tPhone">Phone</label><input id="tPhone" type="tel" required autocomplete="tel" placeholder="(214) 555-0100"></div>
+        <div class="field"><label for="tYears">Years of hands-on experience</label>
+          <select id="tYears">
+            <option>0–2 years</option>
+            <option>3–5 years</option>
+            <option>6–10 years</option>
+            <option>More than 10 years</option>
+          </select></div>
+        <div class="field full"><label for="tCerts">Certifications held</label><input id="tCerts" required placeholder="e.g. AWS Certified Cloud Practitioner, CompTIA Security+, Microsoft Certified Trainer…"></div>
+        <div class="field full"><label for="tSubjects">Subjects you can teach</label><textarea id="tSubjects" rows="3" required placeholder="The certifications or courses you could lead a boot camp for, e.g. AWS Cloud Practitioner (CLF-C02), Security+…"></textarea></div>
+        <div class="field"><label for="tLabs">Can you provide your own labs &amp; materials?</label>
+          <select id="tLabs">
+            <option>Yes, I can provide the full lab setup and all course materials</option>
+            <option>Partially, I have materials but would need lab support</option>
+            <option>No, I teach only, and need labs and materials provided</option>
+          </select></div>
+        <div class="field"><label for="tAvail">DFW availability</label>
+          <select id="tAvail">
+            <option>Based in DFW, available most weekends</option>
+            <option>Based in DFW, available some weekends</option>
+            <option>Outside DFW, can travel in for class weekends</option>
+            <option>Based in DFW, weekdays also possible</option>
+          </select></div>
+        <div class="field full"><label for="tRate">Your rate expectations</label><input id="tRate" required placeholder="What you charge, e.g. your per-day rate or per-class rate, and what it includes"></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:18px">Send my application</button>
+      <p class="fine" id="teachStatus">We review every application and reply to qualified instructors to discuss the class, the schedule, and pay in detail.</p>
+    </form>
+  </div>
+</main>
+
+<!-- PRIVACY VIEW -->
+<main id="privacyView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
+    <a class="back-link" href="#home">← Back to home</a>
+    <div class="sec-head" style="max-width:760px">
+      <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Privacy Policy</h2>
+      <p>In plain language: what we collect, why, and what we never do with it.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>What we collect</h3>
+      <p>The forms on this site collect your <strong style="color:var(--ink)">name, email, and phone</strong>, along with your <strong style="color:var(--ink)">class interest</strong> (which certification or cohort you're asking about, gift details, and any notes you add), or, for business bookings, your <strong style="color:var(--ink)">company name and how many seats you need</strong>, or your <strong style="color:var(--ink)">instructor application details</strong> (certifications, experience, subjects you can teach, availability, and rate expectations) if you apply to teach.</p>
+      <p style="margin:0">The forms work by opening your email app with the information filled in, you send it to us as an email. Nothing is stored on this page itself.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>How we use it</h3>
+      <p style="margin:0">Only to <strong style="color:var(--ink)">respond to you, run the classes, and send class updates</strong>, for example, the checkout link when a listing opens, the venue announcement, or first notice when a cohort you registered interest in is scheduled. That's it.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>What we never do</h3>
+      <p style="margin:0">We <strong style="color:var(--ink)">never sell</strong> your information. We don't trade it, rent it, or hand it to advertisers.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Ticket payments</h3>
+      <p style="margin:0">Ticket payments are processed by <strong style="color:var(--ink)">Eventbrite</strong>, under <strong style="color:var(--ink)">Eventbrite's own privacy policy</strong>. We never see or store your card details, payment information stays with Eventbrite.</p>
+    </div>
+    <div class="card"><h3>Deleting your information</h3>
+      <p style="margin:0">You can ask for your information to be deleted at any time. Just contact us through this site, use the interest form and say you'd like your information deleted, and we will remove it.</p>
+    </div>
+  </div>
+</main>
+
+<!-- TERMS VIEW -->
+<main id="termsView" hidden>
+  <div class="wrap teach-wrap" style="padding-top:36px;padding-bottom:44px">
+    <a class="back-link" href="#home">← Back to home</a>
+    <div class="sec-head" style="max-width:760px">
+      <h2 style="font-size:clamp(30px,4.5vw,42px);font-weight:900;letter-spacing:-.01em;margin-bottom:10px">Terms</h2>
+      <p>In plain language: what you're buying, and what happens if a class doesn't run.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Exam preparation only, no guarantees</h3>
+      <p style="margin:0">The boot camps are <strong style="color:var(--ink)">exam preparation only</strong>. We do not guarantee that any student will pass any certification exam, and we do not guarantee obtaining any job, interview, or position. The demand and pay figures shown on this site are published market data about the field, not a promise about any individual's outcome.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>If a class doesn't reach its minimum</h3>
+      <p style="margin:0">Classes run only if they reach their minimum enrollment. For the pilot class, the minimum is <strong style="color:var(--ink)">10 students enrolled by January 9, 2027</strong>. If fewer than 10 students are enrolled by then, the class does not run, it is <strong style="color:var(--ink)">cancelled</strong>, and ticket buyers receive a <strong style="color:var(--ink)">full refund through Eventbrite</strong>.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Gifts and transfers</h3>
+      <p style="margin:0">Tickets may be <strong style="color:var(--ink)">given as a gift</strong> or <strong style="color:var(--ink)">transferred to another person</strong> before the class. Tell us the new name so the seat and the voucher match the person attending.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Exam voucher</h3>
+      <p style="margin:0">The included exam voucher is <strong style="color:var(--ink)">issued for the named student</strong>, the person the seat is registered to. That student books and sits their own exam, on their own schedule, using the voucher.</p>
+    </div>
+    <div class="card"><h3>Confirmation after the presale close</h3>
+      <p style="margin:0">Class dates, the venue, and the named instructor are <strong style="color:var(--ink)">confirmed after the presale close</strong>, for the pilot, that's January 9, 2027, when the cohort is confirmed. Ticket holders are told the confirmed details right away.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink)">CertWorks DFW</strong> · On-site certification training for businesses in Dallas–Fort Worth, Texas. Our main service is private training for your employees only, at your workplace, priced per employee by custom quote.</p>
+  <p><strong style="color:var(--ink)">Training your team?</strong> <a href="#home-quote">Request a business quote →</a> Tell us the certification and a rough headcount and we will confirm whether we can staff it. 50% reserves your date and locks in your instructor; the balance is due 7 days before class, and exam vouchers are included once payment clears. Full details: <a href="#business">training for your business</a>. The individual AWS pilot cohort (Jan 23–24, 2027) runs only if 10 students are enrolled by Jan 9, 2027, with full refunds otherwise.</p>
+  <p><strong style="color:var(--ink)">Certified instructor in DFW?</strong> <a href="#teach">Teach With Us, Instructor Sign-Up →</a> Weekend classes, small cohorts, flat per-class pay.</p>
+  <p><strong style="color:var(--ink)">No guarantees:</strong> this boot camp is exam preparation only. We do not guarantee that any student will pass the certification exam, and we do not guarantee any job, interview, or position. The demand and pay figures shown on this page are published market data about the field, not a promise about any individual's outcome.</p>
+  <p><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+  <p class="src">Sources for figures on this page (checked Nov 27, 2026): cloud market share, Omdia Q4 2025 via <a href="https://sqmagazine.co.uk/aws-vs-azure-vs-google-cloud-statistics/" target="_blank" rel="noopener">SQ Magazine</a> · Security+ DFW openings (1,756) and CISSP U.S. openings (82,494), CyberSeek (Jul 31, 2026) via <a href="https://www.secuspark.com/blog/is-comptia-security-plus-worth-it-2026" target="_blank" rel="noopener">SecuSpark</a> · Texas / DFW cert patterns and Azure Administrator $85,000–$120,000 range, <a href="https://www.infotechacademy.online/texas-it-job-market-2026-cities-salaries/" target="_blank" rel="noopener">Texas IT Job Market 2026 analysis</a> · Exam fees, <a href="https://dev.to/dailydebian/what-it-certification-exams-actually-cost-in-2026-exam-retake-and-renewal-3cdd" target="_blank" rel="noopener">2026 exam cost index</a> and <a href="https://skills.editorialdeskmedia.com/guides/cloud-certification-exam-fees" target="_blank" rel="noopener">cloud exam fee guide</a> · ITIL bundle figure, <a href="https://trainingverdict.com/certifications/itil-4-foundation/" target="_blank" rel="noopener">TrainingVerdict ITIL 4 Foundation guide</a> · Competitor training prices, study-time estimates, the $899 early / $999 regular pilot pricing, and the AWS User Group DFW membership count (5,951, via <a href="https://www.meetup.com/aws-dallas/" target="_blank" rel="noopener">Meetup</a>) as compiled in the underlying DFW demand research, Nov 2026.</p>
+  <p class="src">Photos on this page are illustrative of the in-person classroom format (stock / program photos via image search, Nov 2026), the pilot's actual venue and instructor are confirmed after the Jan 9 presale close, as noted above.</p>
+  <p class="src">Open questions, stated plainly: no DFW-specific posting count naming Cloud Practitioner was found, its demand case rests on platform share, employer mix, and candidate interest rather than a direct count. The exact venue, and the named instructor, are confirmed only after the Jan 9 presale close.</p>
+</div></footer>
+
+<script>
+(function(){
+  var EARLY=899, seats=1;
+  var priceBig=document.getElementById('priceBig'), dueLine=document.getElementById('dueLine'),
+      qtyOut=document.getElementById('qtyOut'),
+      reserveBtn=document.getElementById('reserveBtn'), giftBtn=document.getElementById('giftBtn'),
+      giftToggle=document.getElementById('giftToggle');
+  function money(n){ return '$'+n.toLocaleString('en-US',{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2}); }
+  function render(){
+    var total=EARLY*seats;
+    priceBig.textContent=money(total);
+    qtyOut.textContent=seats;
+    dueLine.innerHTML='Pilot checkout: <strong>pay in full on Eventbrite, '+money(total)+'</strong> · exam voucher included';
+    var gift=giftToggle.checked;
+    reserveBtn.style.display=gift?'none':'block';
+    giftBtn.style.display=gift?'block':'none';
+    if(!gift) reserveBtn.textContent='Get tickets on Eventbrite: '+money(total);
+    var fi=document.getElementById('fIntent');
+    if(fi && gift) fi.value='gift';
+  }
+  document.getElementById('qtyMinus').addEventListener('click',function(){ if(seats>1){seats--;render();} });
+  document.getElementById('qtyPlus').addEventListener('click',function(){ if(seats<10){seats++;render();} });
+  giftToggle.addEventListener('change',render);
+  render();
+
+  var cohortSel=document.getElementById('fCohort');
+  document.querySelectorAll('.interest-btn:not(.business-btn)').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var target=btn.getAttribute('data-cohort');
+      if(cohortSel){
+        for(var i=0;i<cohortSel.options.length;i++){ if(cohortSel.options[i].text===target){ cohortSel.selectedIndex=i; break; } }
+      }
+      var fi2=document.getElementById('fIntent'); if(fi2) fi2.value='interest';
+      document.querySelectorAll('.interest-btn').forEach(function(b){ b.classList.remove('picked'); b.textContent=b.classList.contains('business-btn')?'Request private training for my business \u2192':'I\u2019m interested in this one \u2192'; });
+      btn.classList.add('picked'); btn.textContent='Picked, finish the form below ✓';
+      var st2=document.getElementById('formStatus');
+      if(st2) st2.innerHTML='<strong>Interest picked: '+target.replace(/</g,'&lt;')+'.</strong> Add your name and email on the left and press “Send my request”, that email is how we count your interest and reach you first when this cohort is scheduled.';
+      if(location.hash==='#interest'){ route(); } else { location.hash='interest'; }
+      var nameField=document.getElementById('fName');
+      if(nameField) setTimeout(function(){ nameField.focus({preventScroll:true}); },600);
+    });
+  });
+
+  document.querySelectorAll('.business-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(cohortSel){
+        for(var i=0;i<cohortSel.options.length;i++){ if(cohortSel.options[i].text==='Private / custom training for my business'){ cohortSel.selectedIndex=i; break; } }
+      }
+      var fiB=document.getElementById('fIntent'); if(fiB) fiB.value='business';
+      var planB=document.getElementById('fPlan'); if(planB) planB.value='Custom quote for private business training';
+      document.querySelectorAll('.interest-btn').forEach(function(b){ if(!b.classList.contains('business-btn')){ b.classList.remove('picked'); b.textContent='I\u2019m interested in this one \u2192'; } });
+      btn.classList.add('picked'); btn.textContent='Picked, finish the form below ✓';
+      var stB=document.getElementById('formStatus');
+      if(stB) stB.innerHTML='<strong>Private business training picked.</strong> Add your name, work email, and company, pick how many seats you need and the certification you want, and add your timing in the notes, we\u2019ll reply with an instructor match and a custom quote.';
+      if(location.hash==='#interest'){ route(); } else { location.hash='interest'; }
+      var nameField=document.getElementById('fName');
+      if(nameField) setTimeout(function(){ nameField.focus({preventScroll:true}); },600);
+    });
+  });
+
+  document.querySelectorAll('.hire-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(cohortSel){
+        for(var i=0;i<cohortSel.options.length;i++){ if(cohortSel.options[i].text==='Private / custom training for my business'){ cohortSel.selectedIndex=i; break; } }
+      }
+      var fiH=document.getElementById('fIntent'); if(fiH) fiH.value='business';
+      var planH=document.getElementById('fPlan'); if(planH) planH.value='Custom quote for private business training';
+      document.querySelectorAll('.interest-btn').forEach(function(b){ b.classList.remove('picked'); b.textContent=b.classList.contains('business-btn')?'Request private training for my business \u2192':'I\u2019m interested in this one \u2192'; });
+      btn.classList.add('picked'); btn.textContent='Picked: finish the form below ✓';
+      var stH=document.getElementById('formStatus');
+      if(stH) stH.innerHTML='<strong>Custom quote picked.</strong> Add your name, work email, and company, pick how many seats you need and the certification you want, we will reply with an instructor match and a custom quote for your team.';
+      if(location.hash==='#interest'){ route(); } else { location.hash='interest'; }
+      var nameField=document.getElementById('fName');
+      if(nameField) setTimeout(function(){ nameField.focus({preventScroll:true}); },600);
+    });
+  });
+
+  document.getElementById('interestForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim(),
+        email=document.getElementById('fEmail').value.trim(),
+        intent=document.getElementById('fIntent').selectedOptions[0].text,
+        planTxt=document.getElementById('fPlan').value,
+        cohort=document.getElementById('fCohort').value,
+        giftName=document.getElementById('fGiftName').value.trim(),
+        companyEl=document.getElementById('fCompany'), company=companyEl?companyEl.value.trim():'',
+        teamEl=document.getElementById('fTeamSize'), teamSize=teamEl?teamEl.value:'',
+        referredEl=document.getElementById('fReferredBy'), referredBy=referredEl?referredEl.value.trim():'',
+        notes=document.getElementById('fNotes').value.trim();
+    var lines=['Name: '+name,'Email: '+email,'Request: '+intent,'Cohort: '+cohort,'Payment preference: '+planTxt,'Seats shown on page: '+seats];
+    if(company) lines.push('Company: '+company);
+    if(teamSize && teamSize!=='Not a business booking') lines.push('Seats needed: '+teamSize);
+    if(referredBy) lines.push('Referred by: '+referredBy);
+    if(giftName) lines.push('Gift recipient: '+giftName);
+    if(notes) lines.push('Notes: '+notes);
+    var body=lines.join('\n');
+    var subject=encodeURIComponent('Boot camp, '+intent+' ('+cohort+')');
+    window.location.href='mailto:?subject='+subject+'&body='+encodeURIComponent(body+'\n\n- sent from the CertWorks DFW page');
+    var st=document.getElementById('formStatus');
+    st.innerHTML='Your email app should now open with the request filled in, just press send there. If it didn\u2019t open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+body.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+  });
+
+  /* Page routing: each hash shows one page (a group of views) and hides the rest */
+  var viewGroups={
+    home:['mainView','homeMore'],
+    pilot:['pilotView'],
+    pricing:['pricingView'],
+    promotions:['promoView','promoChannelsView'],
+    business:['businessView'],
+    careers:['careersView'],
+    faq:['faqView'],
+    contact:['contactView'],
+    interest:['interestView'],
+    teach:['teachView'],
+    privacy:['privacyView'],
+    terms:['termsView'],
+    'cert-aplus':['certAplusView'],
+    'cert-network':['certNetworkView'],
+    'cert-ccna':['certCcnaView'],
+    'cert-security':['certSecurityView'],
+    'cert-az900':['certAz900View'],
+    'cert-itil':['certItilView'],
+    'cert-saa':['certSaaView']
+  };
+  var hashToGroup={'#home':'home','#pilot':'pilot','#pricing':'pricing','#promotions':'promotions','#business':'business','#careers':'careers','#faq':'faq','#contact':'contact','#interest':'interest','#teach':'teach','#privacy':'privacy','#terms':'terms','#cert-aplus':'cert-aplus','#cert-network':'cert-network','#cert-ccna':'cert-ccna','#cert-security':'cert-security','#cert-az900':'cert-az900','#cert-itil':'cert-itil','#cert-saa':'cert-saa'};
+  var allMains=document.querySelectorAll('main');
+  function route(){
+    var h=location.hash, g=hashToGroup[h]||null, targetEl=null;
+    if(!g && h && h.length>1){
+      try{ targetEl=document.querySelector(h); }catch(e){ targetEl=null; }
+      if(targetEl){
+        var m=targetEl.closest('main');
+        if(m){ for(var k in viewGroups){ if(viewGroups[k].indexOf(m.id)>-1){ g=k; break; } } }
+      }
+      if(!g){ g='home'; targetEl=null; }
+    }
+    if(!g) g='home';
+    var show=viewGroups[g]||[];
+    allMains.forEach(function(mn){ mn.hidden=show.indexOf(mn.id)===-1; });
+    if(targetEl){ setTimeout(function(){ targetEl.scrollIntoView(); },60); }
+    else{ window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  document.getElementById('teachForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var tName=document.getElementById('tName').value.trim(),
+        tEmail=document.getElementById('tEmail').value.trim(),
+        tPhone=document.getElementById('tPhone').value.trim(),
+        tCerts=document.getElementById('tCerts').value.trim(),
+        tYears=document.getElementById('tYears').value,
+        tSubjects=document.getElementById('tSubjects').value.trim(),
+        tLabs=document.getElementById('tLabs').value,
+        tAvail=document.getElementById('tAvail').value,
+        tRate=document.getElementById('tRate').value.trim();
+    var lines=['Name: '+tName,'Email: '+tEmail,'Phone: '+tPhone,'Certifications held: '+tCerts,'Years of hands-on experience: '+tYears,'Subjects I can teach: '+tSubjects,'Can provide own labs and materials: '+tLabs,'DFW availability: '+tAvail,'Rate expectations: '+tRate];
+    var tbody=lines.join('\n');
+    var tsubject=encodeURIComponent('Instructor application, '+tName);
+    window.location.href='mailto:?subject='+tsubject+'&body='+encodeURIComponent(tbody+'\n\n- sent from the Teach With Us page, CertWorks DFW');
+    var tst=document.getElementById('teachStatus');
+    tst.innerHTML='Your email app should now open with the application filled in, just press send there. If it didn\u2019t open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+tbody.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+  });
+  var contactFormEl=document.getElementById('contactForm');
+  if(contactFormEl){
+    contactFormEl.addEventListener('submit',function(e){
+      e.preventDefault();
+      var cName=document.getElementById('cName').value.trim(),
+          cEmail=document.getElementById('cEmail').value.trim(),
+          cPhone=document.getElementById('cPhone').value.trim(),
+          cTopic=document.getElementById('cTopic').value,
+          cMessage=document.getElementById('cMessage').value.trim();
+      var clines=['Name: '+cName,'Email: '+cEmail,'Topic: '+cTopic];
+      if(cPhone) clines.push('Phone: '+cPhone);
+      clines.push('Message: '+cMessage);
+      var cbody=clines.join('\n');
+      var csubject=encodeURIComponent('Contact from website: '+cTopic);
+      window.location.href='mailto:certworksdfw@gmail.com?subject='+csubject+'&body='+encodeURIComponent(cbody+'\n\nSent from the Contact page, CertWorks DFW');
+      var cst=document.getElementById('contactStatus');
+      if(cst) cst.innerHTML='Your email app should now open with your message addressed to us, just press send there. If it did not open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+cbody.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+    });
+  }
+  /* Business certification request form on the For Business page */
+  var bizFormEl=document.getElementById('biz-request');
+  if(bizFormEl){
+    bizFormEl.addEventListener('submit',function(e){
+      e.preventDefault();
+      var bName=document.getElementById('bName').value.trim(),
+          bEmail=document.getElementById('bEmail').value.trim(),
+          bCompany=document.getElementById('bCompany').value.trim(),
+          bPhone=document.getElementById('bPhone').value.trim(),
+          bCert=document.getElementById('bCert').value,
+          bCertOther=document.getElementById('bCertOther').value.trim(),
+          bTeamSize=document.getElementById('bTeamSize').value,
+          bTiming=document.getElementById('bTiming').value,
+          bNotes=document.getElementById('bNotes').value.trim();
+      var certLine=bCert+(bCertOther?' ('+bCertOther+')':'');
+      var blines=['Name: '+bName,'Email: '+bEmail,'Company: '+bCompany];
+      if(bPhone) blines.push('Phone: '+bPhone);
+      blines.push('Certification requested: '+certLine);
+      blines.push('Employees to train (rough estimate): '+bTeamSize);
+      blines.push('Preferred timing: '+bTiming);
+      if(bNotes) blines.push('Notes: '+bNotes);
+      var bbody=blines.join('\n');
+      var bsubject=encodeURIComponent('Business certification request, '+certLine+' ('+bCompany+')');
+      window.location.href='mailto:certworksdfw@gmail.com?subject='+bsubject+'&body='+encodeURIComponent(bbody+'\n\nSent from the For Business page, CertWorks DFW');
+      var bst=document.getElementById('bizStatus');
+      if(bst) bst.innerHTML='Your email app should now open with your request addressed to us, just press send there and we will review whether we can offer that certification and reply by email. If it did not open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+bbody.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+    });
+  }
+  /* Homepage business request form (landing form for ad / LinkedIn traffic) */
+  var homeBizFormEl=document.getElementById('homeBizForm');
+  if(homeBizFormEl){
+    homeBizFormEl.addEventListener('submit',function(e){
+      e.preventDefault();
+      var hName=document.getElementById('hName').value.trim(),
+          hEmail=document.getElementById('hEmail').value.trim(),
+          hCompany=document.getElementById('hCompany').value.trim(),
+          hPhone=document.getElementById('hPhone').value.trim(),
+          hCert=document.getElementById('hCert').value,
+          hCertOther=document.getElementById('hCertOther').value.trim(),
+          hTeamSize=document.getElementById('hTeamSize').value,
+          hTiming=document.getElementById('hTiming').value,
+          hNotes=document.getElementById('hNotes').value.trim();
+      var hCertLine=hCert+(hCertOther?' ('+hCertOther+')':'');
+      var hlines=['Name: '+hName,'Email: '+hEmail,'Company: '+hCompany];
+      if(hPhone) hlines.push('Phone: '+hPhone);
+      hlines.push('Certification requested: '+hCertLine);
+      hlines.push('Employees to train (rough estimate): '+hTeamSize);
+      hlines.push('Preferred timing: '+hTiming);
+      if(hNotes) hlines.push('Notes: '+hNotes);
+      var hbody=hlines.join('\n');
+      var hsubject=encodeURIComponent('Business certification request, '+hCertLine+' ('+hCompany+')');
+      window.location.href='mailto:certworksdfw@gmail.com?subject='+hsubject+'&body='+encodeURIComponent(hbody+'\n\nSent from the homepage, CertWorks DFW');
+      var hst=document.getElementById('homeBizStatus');
+      if(hst) hst.innerHTML='Your email app should now open with your request addressed to us, just press send there and we will review whether we can offer that certification and reply by email. If it did not open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+hbody.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+    });
+  }
+  /* Per-course interest forms on the Coming Soon course pages */
+  document.querySelectorAll('.cert-form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.querySelector('.cf-name').value.trim(),
+          email=f.querySelector('.cf-email').value.trim(),
+          notesEl=f.querySelector('.cf-notes'), notes=notesEl?notesEl.value.trim():'',
+          cohort=f.getAttribute('data-cohort');
+      var lines=['Name: '+name,'Email: '+email,'Request: Register interest in a future cohort','Cohort: '+cohort];
+      if(notes) lines.push('Notes: '+notes);
+      var body=lines.join('\n');
+      var subject=encodeURIComponent('Boot camp interest ('+cohort+')');
+      window.location.href='mailto:?subject='+subject+'&body='+encodeURIComponent(body+'\n\n- sent from the CertWorks DFW page');
+      var st=f.querySelector('.cf-status');
+      if(st) st.innerHTML='Your email app should now open with your interest filled in, just press send there. If it didn\u2019t open, copy this instead:<br><span class="mono" style="font-size:12.5px">'+body.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</span>';
+    });
+  });
+})();
+</script>
+<script>
+/* Header navigation: hamburger panel on small screens, grouped dropdowns, current-page highlight */
+(function(){
+  var toggle=document.getElementById('navToggle'), nav=document.getElementById('siteNav');
+  if(!toggle||!nav) return;
+  var subs=Array.prototype.slice.call(nav.querySelectorAll('.has-sub'));
+  function closeSubs(except){
+    subs.forEach(function(li){
+      if(li!==except){
+        li.classList.remove('open');
+        var b=li.querySelector('.nav-sub-btn');
+        if(b) b.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  function closeNav(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Open menu');
+    closeSubs(null);
+  }
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(!open) closeSubs(null);
+  });
+  subs.forEach(function(li){
+    var btn=li.querySelector('.nav-sub-btn');
+    btn.addEventListener('click',function(){
+      var willOpen=!li.classList.contains('open');
+      closeSubs(li);
+      li.classList.toggle('open',willOpen);
+      btn.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ closeNav(); });
+  });
+  document.addEventListener('click',function(e){
+    if(!nav.contains(e.target) && !toggle.contains(e.target)){
+      closeSubs(null);
+      if(window.innerWidth<=900 && nav.classList.contains('open')) closeNav();
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeSubs(null); if(nav.classList.contains('open')) closeNav(); }
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>900) closeNav();
+  });
+  var certHashes=['#cert-aplus','#cert-network','#cert-ccna','#cert-security','#cert-az900','#cert-itil','#cert-saa'];
+  function setActive(){
+    var h=location.hash||'#home';
+    nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('active',a.getAttribute('href')===h); });
+    subs.forEach(function(li){
+      var btn=li.querySelector('.nav-sub-btn'), on=false;
+      li.querySelectorAll('.sub a').forEach(function(a){ if(a.classList.contains('active')) on=true; });
+      if(li.querySelector('a[href="#next"]') && certHashes.indexOf(h)>-1) on=true;
+      btn.classList.toggle('active',on);
+    });
+  }
+  window.addEventListener('hashchange',setActive);
+  setActive();
+})();
+</script>
+</body>
+</html>
